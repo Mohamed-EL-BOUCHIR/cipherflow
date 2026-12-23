@@ -1,0 +1,33 @@
+flowchart TD
+    Start(["executePipeline(initialInput, recipeSteps, isDecryptMode)"])
+    Order{"isDecryptMode == true?"}
+    Rev["Reverse step order\norderedSteps = [...recipeSteps].reverse()"]
+    Keep["Preserve left-to-right order\norderedSteps = recipeSteps"]
+    Init["currentText = initialInput\nexecutedSteps = []"]
+    Loop["For each step in orderedSteps"]
+    Lookup["Lookup ALGORITHM_MAP[step.algorithmId]"]
+    Found{"Algorithm exists?"}
+    Skip["Continue to next step"]
+    Invert{"isDecryptMode &&\nalgorithm.invertParams?"}
+    EffInv["effectiveParams = algorithm.invertParams(step.params)"]
+    EffSame["effectiveParams = step.params"]
+    Enabled{"step.enabled == true?"}
+    Bypass["Generate single bypass frame\n(input passes through unchanged)"]
+    Compute["trace = algorithm.computeTrace(currentText, effectiveParams)\nReturns { frames[], finalOutput }"]
+    PushBypass["Push ExecutedStep\noutput = currentText"]
+    PushExec["Push ExecutedStep\noutput = trace.finalOutput\ncurrentText = trace.finalOutput"]
+    More{"More steps?"}
+    Done(["Return { executedSteps, finalOutput }"])
+
+    Start --> Order
+    Order -->|Yes| Rev --> Init
+    Order -->|No| Keep --> Init
+    Init --> Loop --> Lookup --> Found
+    Found -->|No| Skip --> More
+    Found -->|Yes| Invert
+    Invert -->|Yes| EffInv --> Enabled
+    Invert -->|No| EffSame --> Enabled
+    Enabled -->|No| Bypass --> PushBypass --> More
+    Enabled -->|Yes| Compute --> PushExec --> More
+    More -->|Yes| Loop
+    More -->|No| Done

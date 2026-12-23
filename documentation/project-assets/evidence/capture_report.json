@@ -1,0 +1,384 @@
+{
+  "total_screenshots": 46,
+  "browser": "Mozilla Firefox 153.9.0esr (Headless via WebDriver BiDi)",
+  "viewports": {
+    "desktop": "1920x1080",
+    "tablet": "768x1024",
+    "mobile": "390x844"
+  },
+  "verified_outputs": {
+    "HELLO_LAB_caesar3_base64": "S0hPT1IgT0RF",
+    "roundtrip_decrypt_output": "HELLO LAB"
+  },
+  "console_errors": [],
+  "screenshots": [
+    {
+      "section": "01_Landing",
+      "filename": "FIG_01_LANDING_01_HOMEPAGE_LIGHT.png",
+      "relative_path": "documentation/project-assets/screenshots/01_Landing/FIG_01_LANDING_01_HOMEPAGE_LIGHT.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 177491
+    },
+    {
+      "section": "01_Landing",
+      "filename": "FIG_01_LANDING_02_FULL_PAGE_LIGHT.png",
+      "relative_path": "documentation/project-assets/screenshots/01_Landing/FIG_01_LANDING_02_FULL_PAGE_LIGHT.png",
+      "width": 1908,
+      "height": 1384,
+      "bytes": 241120
+    },
+    {
+      "section": "01_Landing",
+      "filename": "FIG_01_LANDING_03_OPERATIONS_SECTION.png",
+      "relative_path": "documentation/project-assets/screenshots/01_Landing/FIG_01_LANDING_03_OPERATIONS_SECTION.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 208583
+    },
+    {
+      "section": "01_Landing",
+      "filename": "FIG_01_LANDING_04_HOMEPAGE_DARK.png",
+      "relative_path": "documentation/project-assets/screenshots/01_Landing/FIG_01_LANDING_04_HOMEPAGE_DARK.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 251311
+    },
+    {
+      "section": "02_Workbench",
+      "filename": "FIG_02_WORKBENCH_01_MAIN_INTERFACE_LIGHT.png",
+      "relative_path": "documentation/project-assets/screenshots/02_Workbench/FIG_02_WORKBENCH_01_MAIN_INTERFACE_LIGHT.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 199916
+    },
+    {
+      "section": "02_Workbench",
+      "filename": "FIG_02_WORKBENCH_02_FULL_PAGE_LIGHT.png",
+      "relative_path": "documentation/project-assets/screenshots/02_Workbench/FIG_02_WORKBENCH_02_FULL_PAGE_LIGHT.png",
+      "width": 1908,
+      "height": 1276,
+      "bytes": 223198
+    },
+    {
+      "section": "02_Workbench",
+      "filename": "FIG_02_WORKBENCH_03_INPUT_CONFIGURATION.png",
+      "relative_path": "documentation/project-assets/screenshots/02_Workbench/FIG_02_WORKBENCH_03_INPUT_CONFIGURATION.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 201877
+    },
+    {
+      "section": "02_Workbench",
+      "filename": "FIG_02_WORKBENCH_04_SIDEBAR_FILTER.png",
+      "relative_path": "documentation/project-assets/screenshots/02_Workbench/FIG_02_WORKBENCH_04_SIDEBAR_FILTER.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 191866
+    },
+    {
+      "section": "02_Workbench",
+      "filename": "FIG_02_WORKBENCH_05_SIDEBAR_COLLAPSED.png",
+      "relative_path": "documentation/project-assets/screenshots/02_Workbench/FIG_02_WORKBENCH_05_SIDEBAR_COLLAPSED.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 163712
+    },
+    {
+      "section": "02_Workbench",
+      "filename": "FIG_02_WORKBENCH_06_OUTPUT_HEX_FORMAT.png",
+      "relative_path": "documentation/project-assets/screenshots/02_Workbench/FIG_02_WORKBENCH_06_OUTPUT_HEX_FORMAT.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 211311
+    },
+    {
+      "section": "02_Workbench",
+      "filename": "FIG_02_WORKBENCH_07_EMPTY_PIPELINE.png",
+      "relative_path": "documentation/project-assets/screenshots/02_Workbench/FIG_02_WORKBENCH_07_EMPTY_PIPELINE.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 144518
+    },
+    {
+      "section": "03_Algorithms",
+      "filename": "FIG_03_ALGORITHMS_01_CAESAR_EXECUTION.png",
+      "relative_path": "documentation/project-assets/screenshots/03_Algorithms/FIG_03_ALGORITHMS_01_CAESAR_EXECUTION.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 207991
+    },
+    {
+      "section": "03_Algorithms",
+      "filename": "FIG_03_ALGORITHMS_02_CAESAR_COMPLETE.png",
+      "relative_path": "documentation/project-assets/screenshots/03_Algorithms/FIG_03_ALGORITHMS_02_CAESAR_COMPLETE.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 207491
+    },
+    {
+      "section": "03_Algorithms",
+      "filename": "FIG_03_ALGORITHMS_03_BASE64_ENCODE.png",
+      "relative_path": "documentation/project-assets/screenshots/03_Algorithms/FIG_03_ALGORITHMS_03_BASE64_ENCODE.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 204524
+    },
+    {
+      "section": "03_Algorithms",
+      "filename": "FIG_03_ALGORITHMS_04_BASE64_DECODE.png",
+      "relative_path": "documentation/project-assets/screenshots/03_Algorithms/FIG_03_ALGORITHMS_04_BASE64_DECODE.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 182186
+    },
+    {
+      "section": "03_Algorithms",
+      "filename": "FIG_03_ALGORITHMS_05_BASE64_INVALID_ERROR.png",
+      "relative_path": "documentation/project-assets/screenshots/03_Algorithms/FIG_03_ALGORITHMS_05_BASE64_INVALID_ERROR.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 169708
+    },
+    {
+      "section": "03_Algorithms",
+      "filename": "FIG_03_ALGORITHMS_06_REVERSE_SWAPPING.png",
+      "relative_path": "documentation/project-assets/screenshots/03_Algorithms/FIG_03_ALGORITHMS_06_REVERSE_SWAPPING.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 201522
+    },
+    {
+      "section": "03_Algorithms",
+      "filename": "FIG_03_ALGORITHMS_07_REVERSE_COMPLETE.png",
+      "relative_path": "documentation/project-assets/screenshots/03_Algorithms/FIG_03_ALGORITHMS_07_REVERSE_COMPLETE.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 199137
+    },
+    {
+      "section": "03_Algorithms",
+      "filename": "FIG_03_ALGORITHMS_08_XOR_EXECUTION.png",
+      "relative_path": "documentation/project-assets/screenshots/03_Algorithms/FIG_03_ALGORITHMS_08_XOR_EXECUTION.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 202670
+    },
+    {
+      "section": "04_Recipe_Pipeline",
+      "filename": "FIG_04_PIPELINE_01_CHAIN_WORKFLOW.png",
+      "relative_path": "documentation/project-assets/screenshots/04_Recipe_Pipeline/FIG_04_PIPELINE_01_CHAIN_WORKFLOW.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 203274
+    },
+    {
+      "section": "04_Recipe_Pipeline",
+      "filename": "FIG_04_PIPELINE_02_PARAMETER_TUNING.png",
+      "relative_path": "documentation/project-assets/screenshots/04_Recipe_Pipeline/FIG_04_PIPELINE_02_PARAMETER_TUNING.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 202807
+    },
+    {
+      "section": "04_Recipe_Pipeline",
+      "filename": "FIG_04_PIPELINE_03_STEP_BYPASSED.png",
+      "relative_path": "documentation/project-assets/screenshots/04_Recipe_Pipeline/FIG_04_PIPELINE_03_STEP_BYPASSED.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 199874
+    },
+    {
+      "section": "04_Recipe_Pipeline",
+      "filename": "FIG_04_PIPELINE_04_DECRYPT_MODE.png",
+      "relative_path": "documentation/project-assets/screenshots/04_Recipe_Pipeline/FIG_04_PIPELINE_04_DECRYPT_MODE.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 204469
+    },
+    {
+      "section": "04_Recipe_Pipeline",
+      "filename": "FIG_04_PIPELINE_05_SAVE_RECIPE_FORM.png",
+      "relative_path": "documentation/project-assets/screenshots/04_Recipe_Pipeline/FIG_04_PIPELINE_05_SAVE_RECIPE_FORM.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 199290
+    },
+    {
+      "section": "04_Recipe_Pipeline",
+      "filename": "FIG_04_PIPELINE_06_RECIPE_SAVED_SIDEBAR.png",
+      "relative_path": "documentation/project-assets/screenshots/04_Recipe_Pipeline/FIG_04_PIPELINE_06_RECIPE_SAVED_SIDEBAR.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 206442
+    },
+    {
+      "section": "05_Presets",
+      "filename": "FIG_05_PRESETS_01_BUILTIN_SIDEBAR.png",
+      "relative_path": "documentation/project-assets/screenshots/05_Presets/FIG_05_PRESETS_01_BUILTIN_SIDEBAR.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 199830
+    },
+    {
+      "section": "05_Presets",
+      "filename": "FIG_05_PRESETS_02_REVERSE_XOR_PRESET.png",
+      "relative_path": "documentation/project-assets/screenshots/05_Presets/FIG_05_PRESETS_02_REVERSE_XOR_PRESET.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 177983
+    },
+    {
+      "section": "05_Presets",
+      "filename": "FIG_05_PRESETS_03_CAESAR_REVERSE_PRESET.png",
+      "relative_path": "documentation/project-assets/screenshots/05_Presets/FIG_05_PRESETS_03_CAESAR_REVERSE_PRESET.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 197856
+    },
+    {
+      "section": "05_Presets",
+      "filename": "FIG_05_PRESETS_04_ADD_MODE_APPENDED.png",
+      "relative_path": "documentation/project-assets/screenshots/05_Presets/FIG_05_PRESETS_04_ADD_MODE_APPENDED.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 206946
+    },
+    {
+      "section": "06_Guide",
+      "filename": "FIG_06_GUIDE_01_OVERVIEW_LIGHT.png",
+      "relative_path": "documentation/project-assets/screenshots/06_Guide/FIG_06_GUIDE_01_OVERVIEW_LIGHT.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 179796
+    },
+    {
+      "section": "06_Guide",
+      "filename": "FIG_06_GUIDE_02_FULL_PAGE_LIGHT.png",
+      "relative_path": "documentation/project-assets/screenshots/06_Guide/FIG_06_GUIDE_02_FULL_PAGE_LIGHT.png",
+      "width": 1908,
+      "height": 3430,
+      "bytes": 530274
+    },
+    {
+      "section": "06_Guide",
+      "filename": "FIG_06_GUIDE_03_ALGORITHMS_SECTION.png",
+      "relative_path": "documentation/project-assets/screenshots/06_Guide/FIG_06_GUIDE_03_ALGORITHMS_SECTION.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 163544
+    },
+    {
+      "section": "06_Guide",
+      "filename": "FIG_06_GUIDE_04_FAQ_AND_CTA.png",
+      "relative_path": "documentation/project-assets/screenshots/06_Guide/FIG_06_GUIDE_04_FAQ_AND_CTA.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 162578
+    },
+    {
+      "section": "06_Guide",
+      "filename": "FIG_06_GUIDE_05_TOUR_MENU.png",
+      "relative_path": "documentation/project-assets/screenshots/06_Guide/FIG_06_GUIDE_05_TOUR_MENU.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 240154
+    },
+    {
+      "section": "06_Guide",
+      "filename": "FIG_06_GUIDE_06_TOUR_SPOTLIGHT_INPUT.png",
+      "relative_path": "documentation/project-assets/screenshots/06_Guide/FIG_06_GUIDE_06_TOUR_SPOTLIGHT_INPUT.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 199033
+    },
+    {
+      "section": "06_Guide",
+      "filename": "FIG_06_GUIDE_07_TOUR_SPOTLIGHT_OPERATIONS.png",
+      "relative_path": "documentation/project-assets/screenshots/06_Guide/FIG_06_GUIDE_07_TOUR_SPOTLIGHT_OPERATIONS.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 212199
+    },
+    {
+      "section": "06_Guide",
+      "filename": "FIG_06_GUIDE_08_TOUR_SPOTLIGHT_STAGE.png",
+      "relative_path": "documentation/project-assets/screenshots/06_Guide/FIG_06_GUIDE_08_TOUR_SPOTLIGHT_STAGE.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 214923
+    },
+    {
+      "section": "07_Interface",
+      "filename": "FIG_07_INTERFACE_01_WORKBENCH_LIGHT_THEME.png",
+      "relative_path": "documentation/project-assets/screenshots/07_Interface/FIG_07_INTERFACE_01_WORKBENCH_LIGHT_THEME.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 201907
+    },
+    {
+      "section": "07_Interface",
+      "filename": "FIG_07_INTERFACE_02_WORKBENCH_DARK_THEME.png",
+      "relative_path": "documentation/project-assets/screenshots/07_Interface/FIG_07_INTERFACE_02_WORKBENCH_DARK_THEME.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 202352
+    },
+    {
+      "section": "07_Interface",
+      "filename": "FIG_07_INTERFACE_03_PLAYBACK_DECK_DARK.png",
+      "relative_path": "documentation/project-assets/screenshots/07_Interface/FIG_07_INTERFACE_03_PLAYBACK_DECK_DARK.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 208005
+    },
+    {
+      "section": "07_Interface",
+      "filename": "FIG_07_INTERFACE_04_GUIDE_DARK_THEME.png",
+      "relative_path": "documentation/project-assets/screenshots/07_Interface/FIG_07_INTERFACE_04_GUIDE_DARK_THEME.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 181797
+    },
+    {
+      "section": "07_Interface",
+      "filename": "FIG_07_INTERFACE_05_TOUR_MENU_DARK_THEME.png",
+      "relative_path": "documentation/project-assets/screenshots/07_Interface/FIG_07_INTERFACE_05_TOUR_MENU_DARK_THEME.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 234826
+    },
+    {
+      "section": "08_Responsive",
+      "filename": "FIG_08_RESPONSIVE_01_LANDING_MOBILE.png",
+      "relative_path": "documentation/project-assets/screenshots/08_Responsive/FIG_08_RESPONSIVE_01_LANDING_MOBILE.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 70537
+    },
+    {
+      "section": "08_Responsive",
+      "filename": "FIG_08_RESPONSIVE_02_WORKBENCH_MOBILE.png",
+      "relative_path": "documentation/project-assets/screenshots/08_Responsive/FIG_08_RESPONSIVE_02_WORKBENCH_MOBILE.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 56844
+    },
+    {
+      "section": "08_Responsive",
+      "filename": "FIG_08_RESPONSIVE_03_GUIDE_MOBILE.png",
+      "relative_path": "documentation/project-assets/screenshots/08_Responsive/FIG_08_RESPONSIVE_03_GUIDE_MOBILE.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 73458
+    },
+    {
+      "section": "08_Responsive",
+      "filename": "FIG_08_RESPONSIVE_04_WORKBENCH_TABLET.png",
+      "relative_path": "documentation/project-assets/screenshots/08_Responsive/FIG_08_RESPONSIVE_04_WORKBENCH_TABLET.png",
+      "width": 768,
+      "height": 1024,
+      "bytes": 94079
+    }
+  ]
+}

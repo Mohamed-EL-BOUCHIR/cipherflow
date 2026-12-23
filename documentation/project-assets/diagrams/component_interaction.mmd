@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph AppShell["src/App.tsx (Central State Owner)"]
+        State["State:\ninput, recipeSteps, isDecryptMode,\nsavedRecipes, recipeDropMode,\nactiveStepIndex, frameIndex,\nisPlaying, speed, activeTour, tourMenuOpen"]
+    end
+
+    TopBar["TopBar.tsx\nBrand link, Guide button,\nThemeToggle, Start Recipe"]
+    Sidebar["WorkbenchSidebar.tsx\nCollapsible Library:\nOperations (filter/drag/+) &\nRecipes (Replace/Add, presets, saved)"]
+    InputPanel["IOPanels.tsx :: InputPanel\nChar/byte counters, sample chips,\ninput textarea"]
+    Pipeline["RecipePipeline.tsx\nDrop zone, Encrypt/Decrypt toggle,\nReverse Order, Save form, Step cards"]
+    Stage["AnimationStage.tsx\nStage header & nav, transfer strip,\nVisualizer mount, frame scrubber,\nplayback & speed controls"]
+    OutputPanel["IOPanels.tsx :: OutputPanel\nText/Hex toggle, Send to Input,\nCopy button, output display"]
+    TourMenu["tour/TourMenu.tsx\n6-topic interactive guide dialog"]
+    TourOverlay["tour/TourOverlay.tsx\nSpotlight + popover targeting\n[data-tour='...'] anchors"]
+    AlgoViz["Algorithm Visualizer\n(Caesar / Base64 / XOR / Reverse)"]
+
+    AppShell -->|"isPlaying, canPlay, onTogglePlay, onOpenGuide"| TopBar
+    AppShell -->|"savedRecipes, recipeDropMode,\nonAddOperation, onLoadPreset, onDelete"| Sidebar
+    AppShell -->|"input, onChangeInput"| InputPanel
+    AppShell -->|"executedSteps, activeStepIndex, isDecryptMode,\nstep CRUD & drag callbacks"| Pipeline
+    AppShell -->|"activeExecution, frameIndex, isPlaying, speed,\nplayback & stage nav callbacks"| Stage
+    AppShell -->|"finalOutput, stageOutput, stageName,\nonUseAsInput"| OutputPanel
+    AppShell -->|"open, onClose, onSelect"| TourMenu
+    AppShell -->|"tour, onClose, onOpenMenu"| TourOverlay
+    Stage -->|"frame, frameIndex, totalFrames,\ninput, params"| AlgoViz
+
+    Sidebar -.->|"HTML5 Drag & Drop MIME:\napplication/x-cipherflow-op\napplication/x-cipherflow-recipe"| Pipeline
+    Pipeline -.->|"Internal card reorder MIME:\napplication/x-cipherflow-step"| Pipeline
