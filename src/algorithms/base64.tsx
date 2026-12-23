@@ -3,6 +3,7 @@ import type {AlgorithmDefinition, AlgorithmTrace, AnimationFrame, VisualizerProp
 
 const B64_TABLE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
+
 interface Base64Block {
   chars: string[];
   bytes8: string[];

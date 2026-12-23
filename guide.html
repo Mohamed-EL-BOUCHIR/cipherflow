@@ -7,6 +7,8 @@
       (function () {
 
         
+
+        
         try {
           var t = localStorage.getItem('cipherflow-theme');
           if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
