@@ -10,6 +10,10 @@ function syncLabel(): void {
   button.setAttribute('title', isDark ? 'Light mode (Latte)' : 'Dark mode (Mocha)');
 }
 
+
+
+
+
 button?.addEventListener('click', () => {
   toggleTheme();
   syncLabel();

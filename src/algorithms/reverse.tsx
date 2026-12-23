@@ -1,11 +1,14 @@
 import {motion} from 'motion/react';
 import type {AlgorithmDefinition, AnimationFrame, VisualizerProps} from './types';
 
+
 interface ReverseToken {
   id: string;
   char: string;
   originalIndex: number;
 }
+
+
 
 interface ReverseState {
   phase: 'initial' | 'swapping' | 'complete';

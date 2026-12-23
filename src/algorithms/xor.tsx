@@ -7,6 +7,7 @@ interface XorBitRow {
   outBit: string;
 }
 
+
 interface XorByteSnapshot {
   index: number;
   inputLabel: string;

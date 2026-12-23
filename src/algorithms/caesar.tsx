@@ -3,11 +3,13 @@ import type {AlgorithmDefinition, AnimationFrame, VisualizerProps} from './types
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
+
 interface CaesarCharResult {
   original: string;
   shifted: string;
   isLetter: boolean;
 }
+
 
 interface CaesarState {
   activeIndex: number;
