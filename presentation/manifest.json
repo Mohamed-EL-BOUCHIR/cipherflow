@@ -1,0 +1,47 @@
+{
+  "title": "CipherFlow — Cryptography: Understanding the Science Behind Digital Security",
+  "subtitle": "From simply using cryptographic tools to truly understanding cryptography",
+  "application": "CipherFlow (MyCipherFlow)",
+  "authors": [
+    "Mohamed El Bouchir",
+    "Bilal Akensouss",
+    "Mohammed Alhayane",
+    "Salmane Elouzi"
+  ],
+  "institution": "Université Cadi Ayyad — Faculté des Sciences et Techniques de Marrakech (FSTM)",
+  "department": "Département d'Informatique",
+  "module": "Développement Frontend",
+  "academicYear": "2026–2027",
+  "canvas": { "width": 1920, "height": 1080 },
+  "designModel": "Model B: Clear & Human",
+  "palette": {
+    "paper": "#FAF6EF",
+    "ink": "#2A2620",
+    "terra": "#C4553B",
+    "sage": "#7A8B6F",
+    "inkSoft": "#6E675C",
+    "card": "#F1EBE0"
+  },
+  "slides": [
+    { "num": "01", "part": "Part I · Introduction", "title": "Cover", "file": "slides/01-cover.html" },
+    { "num": "02", "part": "Part I · Introduction", "title": "Why Cryptography?", "file": "slides/02-why-cryptography.html" },
+    { "num": "03", "part": "Part I · Introduction", "title": "Cryptography in Our Daily Lives", "file": "slides/03-daily-life.html" },
+    { "num": "04", "part": "Part II · Problem Statement", "title": "Existing Tools — CyberChef", "file": "slides/04-existing-tools.html" },
+    { "num": "05", "part": "Part II · Problem Statement", "title": "The Learning Gap", "file": "slides/05-learning-gap.html" },
+    { "num": "06", "part": "Part II · Problem Statement", "title": "Our Problem Statement", "file": "slides/06-problem-statement.html" },
+    { "num": "07", "part": "Part III · Our Idea", "title": "Learning Through Interaction", "file": "slides/07-our-idea.html" },
+    { "num": "08", "part": "Part III · Our Idea", "title": "The Learning Cinematic", "file": "slides/08-learning-cinematic.html" },
+    { "num": "09", "part": "Part III · Our Idea", "title": "Learning Through Practice", "file": "slides/09-learning-practice.html" },
+    { "num": "10", "part": "Part IV · Technology Stack", "title": "Languages and Technologies", "file": "slides/10-technology-stack.html" },
+    { "num": "11", "part": "Part IV · Technology Stack", "title": "Development Architecture", "file": "slides/11-architecture.html" },
+    { "num": "12", "part": "Part V · Development Workflow", "title": "Development Environment", "file": "slides/12-development-tools.html" },
+    { "num": "13", "part": "Part V · Development Workflow", "title": "Collaboration & Version Control", "file": "slides/13-github-workflow.html" },
+    { "num": "14", "part": "Part V · Development Workflow", "title": "Experimentation & Workflow", "file": "slides/14-experimentation.html" },
+    { "num": "15", "part": "Part VI · The Application", "title": "Introducing CipherFlow", "file": "slides/15-introducing-app.html" },
+    { "num": "16", "part": "Part VI · The Application", "title": "Application Features", "file": "slides/16-features.html" },
+    { "num": "17", "part": "Part VI · The Application", "title": "Application Demonstration", "file": "slides/17-demo.html" },
+    { "num": "18", "part": "Part VII · Project Value", "title": "Operational vs. Learning Approach", "file": "slides/18-project-value.html" },
+    { "num": "19", "part": "Part VIII · Future & Conclusion", "title": "Our Future Vision", "file": "slides/19-future-vision.html" },
+    { "num": "20", "part": "Part VIII · Future & Conclusion", "title": "Conclusion", "file": "slides/20-conclusion.html" }
+  ]
+}

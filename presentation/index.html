@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CipherFlow — Academic Presentation (20 Slides)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF6EF;
+      --ink: #2A2620;
+      --terra: #C4553B;
+      --sage: #7A8B6F;
+      --ink-soft: #6E675C;
+      --card: #F1EBE0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'Nunito Sans', 'DejaVu Sans', sans-serif;
+      user-select: none;
+    }
+
+    /* Progress bar along top */
+    #progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: color-mix(in srgb, var(--paper) 15%, transparent);
+      z-index: 40;
+    }
+    #progress-fill {
+      height: 100%;
+      width: 5%;
+      background: var(--terra);
+      transition: width 0.28s ease;
+    }
+
+    /* Stage scaling container */
+    #viewport {
+      position: fixed;
+      inset: 0;
+      bottom: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    :fullscreen #viewport { bottom: 0; }
+    :fullscreen #controls { opacity: 0; transition: opacity 0.25s; }
+    :fullscreen #controls:hover { opacity: 1; }
+
+    #stage {
+      width: 1920px;
+      height: 1080px;
+      position: relative;
+      transform-origin: center center;
+      background: var(--paper);
+      flex-shrink: 0;
+    }
+    #stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      border: 0;
+      background: var(--paper);
+      transition: opacity 0.22s ease;
+    }
+    #stage iframe.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Controls bar */
+    #controls {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 58px;
+      background: var(--ink);
+      border-top: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 40;
+      gap: 16px;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #slide-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    #slide-counter {
+      font-family: 'Bricolage Grotesque', 'DejaVu Sans', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+      color: var(--terra);
+      white-space: nowrap;
+    }
+    #slide-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--paper);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #slide-part {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--paper) 55%, transparent);
+      white-space: nowrap;
+    }
+    @media (max-width: 820px) {
+      #slide-part { display: none; }
+    }
+    button.btn {
+      appearance: none;
+      border: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+      background: transparent;
+      color: var(--paper);
+      font-family: 'Nunito Sans', 'DejaVu Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+      white-space: nowrap;
+    }
+    button.btn:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--paper) 12%, transparent);
+      border-color: var(--paper);
+    }
+    button.btn.primary {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: var(--paper);
+    }
+    button.btn.primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--terra) 85%, var(--paper));
+    }
+    button.btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: color-mix(in srgb, var(--paper) 45%, transparent);
+      margin-left: 6px;
+    }
+    @media (max-width: 980px) {
+      .kbd-hint { display: none; }
+    }
+
+    /* Overview Grid Overlay */
+    #overview {
+      position: fixed;
+      inset: 0;
+      background: var(--ink);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      padding: 28px 36px 32px;
+      overflow-y: auto;
+    }
+    #overview.open { display: flex; }
+    #overview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid color-mix(in srgb, var(--paper) 16%, transparent);
+    }
+    #overview-header h2 {
+      font-family: 'Bricolage Grotesque', 'DejaVu Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--paper);
+    }
+    #overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .ov-card {
+      text-align: left;
+      background: color-mix(in srgb, var(--paper) 6%, var(--ink));
+      border: 1.5px solid color-mix(in srgb, var(--paper) 16%, transparent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      cursor: pointer;
+      color: var(--paper);
+      transition: border-color 0.16s, background 0.16s, transform 0.16s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ov-card:hover {
+      border-color: var(--terra);
+      background: color-mix(in srgb, var(--terra) 14%, var(--ink));
+      transform: translateY(-2px);
+    }
+    .ov-card.active {
+      border-color: var(--terra);
+      background: color-mix(in srgb, var(--terra) 20%, var(--ink));
+    }
+    .ov-card .ov-num {
+      font-family: 'Bricolage Grotesque', 'DejaVu Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--terra);
+      line-height: 1;
+    }
+    .ov-card .ov-title {
+      font-family: 'Bricolage Grotesque', 'DejaVu Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--paper);
+    }
+    .ov-card .ov-part {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: color-mix(in srgb, var(--paper) 58%, transparent);
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+
+  <main id="viewport" aria-label="Presentation slide canvas">
+    <div id="stage">
+      <iframe id="frame-a" title="Current slide"></iframe>
+      <iframe id="frame-b" title="Preloaded slide" class="hidden"></iframe>
+    </div>
+  </main>
+
+  <nav id="controls" aria-label="Presentation controls">
+    <div id="slide-meta">
+      <span id="slide-counter">01 / 20</span>
+      <span id="slide-title">Cover</span>
+      <span id="slide-part">Part I · Introduction</span>
+    </div>
+    <div class="ctrl-group">
+      <button type="button" class="btn" id="btn-overview" title="Overview grid (O)">Overview</button>
+      <button type="button" class="btn" id="btn-fs" title="Toggle fullscreen (F)">Fullscreen</button>
+      <button type="button" class="btn" id="btn-prev" title="Previous slide (←)">← Prev</button>
+      <button type="button" class="btn primary" id="btn-next" title="Next slide (→)">Next →</button>
+      <span class="kbd-hint">Keys: ← → · O · F</span>
+    </div>
+  </nav>
+
+  <aside id="overview" aria-label="Slide overview">
+    <div id="overview-header">
+      <h2>All 20 Slides — CipherFlow</h2>
+      <button type="button" class="btn" id="btn-close-overview">Close (Esc)</button>
+    </div>
+    <div id="overview-grid"></div>
+  </aside>
+
+  <script>
+    // Embedded manifest keeps the viewer fully functional offline (even over file://).
+    const SLIDES = [
+      { num: '01', part: 'Part I · Introduction', title: 'Cover', file: 'slides/01-cover.html' },
+      { num: '02', part: 'Part I · Introduction', title: 'Why Cryptography?', file: 'slides/02-why-cryptography.html' },
+      { num: '03', part: 'Part I · Introduction', title: 'Cryptography in Our Daily Lives', file: 'slides/03-daily-life.html' },
+      { num: '04', part: 'Part II · Problem Statement', title: 'Existing Tools — CyberChef', file: 'slides/04-existing-tools.html' },
+      { num: '05', part: 'Part II · Problem Statement', title: 'The Learning Gap', file: 'slides/05-learning-gap.html' },
+      { num: '06', part: 'Part II · Problem Statement', title: 'Our Problem Statement', file: 'slides/06-problem-statement.html' },
+      { num: '07', part: 'Part III · Our Idea', title: 'Learning Through Interaction', file: 'slides/07-our-idea.html' },
+      { num: '08', part: 'Part III · Our Idea', title: 'The Learning Cinematic', file: 'slides/08-learning-cinematic.html' },
+      { num: '09', part: 'Part III · Our Idea', title: 'Learning Through Practice', file: 'slides/09-learning-practice.html' },
+      { num: '10', part: 'Part IV · Technology Stack', title: 'Languages and Technologies', file: 'slides/10-technology-stack.html' },
+      { num: '11', part: 'Part IV · Technology Stack', title: 'Development Architecture', file: 'slides/11-architecture.html' },
+      { num: '12', part: 'Part V · Development Workflow', title: 'Development Environment', file: 'slides/12-development-tools.html' },
+      { num: '13', part: 'Part V · Development Workflow', title: 'Collaboration & Version Control', file: 'slides/13-github-workflow.html' },
+      { num: '14', part: 'Part V · Development Workflow', title: 'Experimentation & Workflow', file: 'slides/14-experimentation.html' },
+      { num: '15', part: 'Part VI · The Application', title: 'Introducing CipherFlow', file: 'slides/15-introducing-app.html' },
+      { num: '16', part: 'Part VI · The Application', title: 'Application Features', file: 'slides/16-features.html' },
+      { num: '17', part: 'Part VI · The Application', title: 'Application Demonstration', file: 'slides/17-demo.html' },
+      { num: '18', part: 'Part VII · Project Value', title: 'Operational vs. Learning Approach', file: 'slides/18-project-value.html' },
+      { num: '19', part: 'Part VIII · Future & Conclusion', title: 'Our Future Vision', file: 'slides/19-future-vision.html' },
+      { num: '20', part: 'Part VIII · Future & Conclusion', title: 'Conclusion', file: 'slides/20-conclusion.html' }
+    ];
+
+    const stage = document.getElementById('stage');
+    const viewport = document.getElementById('viewport');
+    const frameA = document.getElementById('frame-a');
+    const frameB = document.getElementById('frame-b');
+    const counterEl = document.getElementById('slide-counter');
+    const titleEl = document.getElementById('slide-title');
+    const partEl = document.getElementById('slide-part');
+    const progressEl = document.getElementById('progress-fill');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const overview = document.getElementById('overview');
+    const ovGrid = document.getElementById('overview-grid');
+
+    let index = 0;
+    let activeFrame = frameA;
+    let spareFrame = frameB;
+
+    function parseHash() {
+      const m = location.hash.match(/^#(\d+)$/);
+      if (!m) return 0;
+      const n = parseInt(m[1], 10) - 1;
+      return Math.max(0, Math.min(SLIDES.length - 1, Number.isNaN(n) ? 0 : n));
+    }
+
+    function fitStage() {
+      const rect = viewport.getBoundingClientRect();
+      const scale = Math.min(rect.width / 1920, rect.height / 1080);
+      stage.style.transform = `scale(${scale})`;
+    }
+
+    function renderOverview() {
+      ovGrid.innerHTML = '';
+      SLIDES.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ov-card' + (i === index ? ' active' : '');
+        b.innerHTML = `<span class="ov-num">${s.num}</span><span class="ov-title">${s.title}</span><span class="ov-part">${s.part}</span>`;
+        b.addEventListener('click', () => {
+          toggleOverview(false);
+          goTo(i);
+        });
+        ovGrid.appendChild(b);
+      });
+    }
+
+    function toggleOverview(force) {
+      const open = typeof force === 'boolean' ? force : !overview.classList.contains('open');
+      overview.classList.toggle('open', open);
+      if (open) renderOverview();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    function updateChrome() {
+      const s = SLIDES[index];
+      counterEl.textContent = `${s.num} / ${String(SLIDES.length).padStart(2, '0')}`;
+      titleEl.textContent = s.title;
+      partEl.textContent = s.part;
+      progressEl.style.width = `${((index + 1) / SLIDES.length) * 100}%`;
+      btnPrev.disabled = index === 0;
+      btnNext.disabled = index === SLIDES.length - 1;
+      document.title = `${s.num}. ${s.title} — CipherFlow`;
+      try { history.replaceState(null, '', `#${index + 1}`); } catch {}
+    }
+
+    function goTo(target, instant = false) {
+      const clamped = Math.max(0, Math.min(SLIDES.length - 1, target));
+      if (!instant && clamped === index) return;
+      index = clamped;
+      updateChrome();
+      const url = SLIDES[index].file;
+
+      if (instant) {
+        activeFrame.src = url;
+        activeFrame.classList.remove('hidden');
+        spareFrame.classList.add('hidden');
+        return;
+      }
+
+      const incoming = spareFrame;
+      const outgoing = activeFrame;
+      incoming.onload = () => {
+        incoming.classList.remove('hidden');
+        outgoing.classList.add('hidden');
+        activeFrame = incoming;
+        spareFrame = outgoing;
+      };
+      incoming.src = url;
+    }
+
+    function handleKey(e) {
+      if (e.key === 'Escape' && overview.classList.contains('open')) {
+        toggleOverview(false);
+        return;
+      }
+      if (e.key === 'o' || e.key === 'O') { toggleOverview(); return; }
+      if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); return; }
+      if (overview.classList.contains('open')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault(); goTo(index + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault(); goTo(index - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault(); goTo(0);
+      } else if (e.key === 'End') {
+        e.preventDefault(); goTo(SLIDES.length - 1);
+      }
+    }
+
+    btnPrev.addEventListener('click', () => goTo(index - 1));
+    btnNext.addEventListener('click', () => goTo(index + 1));
+    document.getElementById('btn-overview').addEventListener('click', () => toggleOverview());
+    document.getElementById('btn-close-overview').addEventListener('click', () => toggleOverview(false));
+    document.getElementById('btn-fs').addEventListener('click', toggleFullscreen);
+    window.addEventListener('keydown', handleKey);
+    window.addEventListener('resize', fitStage);
+    document.addEventListener('fullscreenchange', fitStage);
+    window.addEventListener('hashchange', () => goTo(parseHash()));
+
+    // Allow keyboard navigation even when focus sits inside a slide iframe
+    function bindIframeKeys(frame) {
+      frame.addEventListener('load', () => {
+        try { frame.contentWindow.addEventListener('keydown', handleKey); } catch {}
+      });
+    }
+    bindIframeKeys(frameA);
+    bindIframeKeys(frameB);
+
+    fitStage();
+    index = parseHash();
+    goTo(index, true);
+  </script>
+</body>
+</html>
