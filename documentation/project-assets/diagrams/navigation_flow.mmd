@@ -1,0 +1,25 @@
+flowchart LR
+    Landing["Landing Page\n(index.html)"]
+    Guide["Application Guide\n(guide.html)"]
+    GuideTourMenu["Guide Tour Menu\n(TourMenu Dialog)"]
+    Workbench["Interactive Workbench\n(app.html)"]
+    WBTourMenu["Workbench Tour Menu\n(TourMenu Dialog)"]
+    TourOverlay["Active Guided Tour\n(TourOverlay Spotlight)"]
+
+    Landing -->|"Get started with the Guide"| Guide
+    Landing -->|"Open Workbench"| Workbench
+    Landing -->|"Operation cards"| Workbench
+
+    Guide -->|"CipherFlow logo"| Landing
+    Guide -->|"Go to the Workbench"| Workbench
+    Guide -->|"Launch interactive guide"| GuideTourMenu
+    GuideTourMenu -->|"Select topic\napp.html?tour=<id>"| TourOverlay
+
+    Workbench -->|"CipherFlow logo"| Landing
+    Workbench -->|"Guide button (TopBar)"| WBTourMenu
+    WBTourMenu -->|"Select topic"| TourOverlay
+    TourOverlay -->|"Topics button"| WBTourMenu
+    TourOverlay -->|"Esc / Close / Done\nclearTourFromUrl()"| Workbench
+
+    Landing -.->|"In-page TOC scroll-spy\n#overview, #how, #operations"| Landing
+    Guide -.->|"In-page chapter TOC\n6 chapters"| Guide

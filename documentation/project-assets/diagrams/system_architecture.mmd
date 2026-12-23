@@ -1,0 +1,48 @@
+flowchart TB
+    subgraph Client["User Web Browser (Client-Side Only — Zero Backend Calls)"]
+        direction TB
+        subgraph MPA["Vite Multi-Page Application (dist/)"]
+            Landing["index.html\nLanding Page\n(src/landing.ts)"]
+            Workbench["app.html\nInteractive Workbench\n(src/main.tsx → App.tsx)"]
+            Guide["guide.html\nApplication Guide\n(src/guide-main.tsx → GuideApp.tsx)"]
+        end
+
+        subgraph Core["Shared Core & Theme Layer"]
+            Theme["src/theme.ts\nCatppuccin Latte (Light) / Mocha (Dark)"]
+            CSS["src/index.css\nTailwind CSS v4 + CSS Theme Tokens"]
+            Tour["src/tour/\nTourMenu, TourOverlay, tours.ts"]
+        end
+
+        subgraph AlgoEngine["Algorithm Engine (src/algorithms/)"]
+            Types["types.ts\nAlgorithmDefinition, RecipeStep,\nAnimationFrame, AlgorithmTrace"]
+            Registry["registry.ts\nALGORITHMS, ALGORITHM_MAP,\nPRESET_RECIPES, executePipeline()"]
+            Caesar["caesar.tsx\nCaesar Cipher"]
+            Base64["base64.tsx\nBase64 Encode/Decode"]
+            XOR["xor.tsx\nXOR Cipher"]
+            Reverse["reverse.tsx\nReverse Text"]
+        end
+
+        subgraph Storage["Browser Persistence (localStorage)"]
+            LSTheme["cipherflow-theme\n('light' | 'dark')"]
+            LSRecipes["cipherflow_saved_recipes_v1\n(JSON PresetRecipe[])"]
+        end
+    end
+
+    Landing --> Theme
+    Landing --> CSS
+    Workbench --> Theme
+    Workbench --> CSS
+    Workbench --> Tour
+    Workbench --> Registry
+    Guide --> Theme
+    Guide --> CSS
+    Guide --> Tour
+
+    Registry --> Types
+    Registry --> Caesar
+    Registry --> Base64
+    Registry --> XOR
+    Registry --> Reverse
+
+    Theme <--> LSTheme
+    Workbench <--> LSRecipes

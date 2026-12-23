@@ -1,0 +1,20 @@
+flowchart TD
+    Input["1. Enter Input Text\n(Type text or click sample chip:\nHELLO LAB / Packet42 / CipherFlow)"]
+    AddOp["2. Add Operations\n(Click '+' or Drag & Drop from Sidebar)\nFilter by name, category, or summary"]
+    LoadPreset["2b. Load Built-in or Saved Recipe\n(Replace mode swaps input + steps;\nAdd mode inserts steps at drop target)"]
+    Arrange["3. Configure & Arrange Pipeline\n- Drag cards or Up/Down arrows to reorder\n- Reverse Order flips entire chain\n- Eye toggle bypasses step\n- Edit auto-generated params"]
+    Exec["4. Live Pipeline Execution\nuseMemo(() => executePipeline(...))"]
+    Inspect["5. Animation Stage Inspection\n- Select step card or Prev/Next stage\n- Play/Pause, Step Back/Forward, Reset\n- Scrub timeline or adjust speed (0.5x / 1x / 2x)"]
+    Output["6. Review Output Panel\n- Switch Text / Hex view\n- Compare Active Stage vs Final Output\n- Copy to clipboard"]
+    RoundTrip{"Test Round-Trip?"}
+    SendBack["Click 'Send to Input'\n& toggle 'Decrypt' mode"]
+    Save{"Save for reuse?"}
+    SaveForm["Inline 'Save as Recipe' form\nStored in localStorage\n(cipherflow_saved_recipes_v1)"]
+
+    Input --> AddOp --> Arrange
+    Input --> LoadPreset --> Arrange
+    Arrange --> Exec --> Inspect --> Output
+    Output --> RoundTrip
+    RoundTrip -->|Yes| SendBack --> Exec
+    Output --> Save
+    Save -->|Yes| SaveForm --> LoadPreset
