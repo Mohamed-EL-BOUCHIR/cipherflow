@@ -28,7 +28,7 @@ type Side = 'top' | 'bottom' | 'left' | 'right';
 function renderRich(text: string): ReactNode {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith('**') && part.endsWith('**') ? (
-      <strong key={i} className="font-semibold text-ctp-text">
+      <strong key={i} className="fw-semibold text-ctp-text">
         {part.slice(2, -2)}
       </strong>
     ) : (
@@ -222,21 +222,21 @@ export function TourOverlay({tour, onClose, onOpenMenu}: TourOverlayProps) {
   const transition = settling && !reducedMotion ? 'top .3s ease, left .3s ease, width .3s ease, height .3s ease' : 'none';
 
   return (
-    <div className="fixed inset-0 z-[70]" aria-live="polite">
+    <div className="position-fixed top-0 start-0 w-100 h-100 z-70" aria-live="polite">
       {/* Click shield: keeps the Workbench untouched while the tour is running. */}
-      <div className={`absolute inset-0 ${spot ? '' : 'bg-black/55'}`} />
+      <div className={`position-absolute top-0 start-0 w-100 h-100 ${spot ? '' : 'bg-backdrop-dim'}`} />
 
       {/* Spotlight: a transparent hole whose giant shadow dims everything else. */}
       {spot && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute rounded-xl ring-2 ring-ctp-blue"
+          className="pe-none position-absolute rounded-xl"
           style={{
             top: spot.top,
             left: spot.left,
             width: spot.width,
             height: spot.height,
-            boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.55)',
+            boxShadow: '0 0 0 2px var(--ctp-blue), 0 0 0 9999px rgba(0, 0, 0, 0.55)',
             transition,
           }}
         />
@@ -253,11 +253,11 @@ export function TourOverlay({tour, onClose, onOpenMenu}: TourOverlayProps) {
           initial={reducedMotion ? false : {opacity: 0, scale: 0.97}}
           animate={{opacity: 1, scale: 1}}
           transition={{duration: 0.18}}
-          className="absolute rounded-xl border border-ctp-surface1 bg-ctp-base p-4 shadow-2xl"
+          className="position-absolute rounded-xl border border-ctp-surface1 bg-ctp-base p-3 shadow-lg"
           style={{top: layout.pop.top, left: layout.pop.left, width: layout.pop.width}}
         >
-          <div className="mb-2 flex items-center justify-between gap-3">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ctp-blue">
+          <div className="mb-2 d-flex align-items-center justify-content-between gap-12px">
+            <span className="font-monospace fs-2xs fw-semibold text-uppercase tracking-kicker text-ctp-blue">
               {tour.title} · {stepIndex + 1}/{tour.steps.length}
             </span>
             <button
@@ -265,58 +265,58 @@ export function TourOverlay({tour, onClose, onOpenMenu}: TourOverlayProps) {
               onClick={onClose}
               aria-label="Close guide"
               title="Close (Esc)"
-              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-ctp-subtext0 transition-colors hover:bg-ctp-surface0/60 hover:text-ctp-text"
+              className="d-inline-flex btn-square-6 flex-shrink-0 align-items-center justify-content-center rounded-2 text-ctp-subtext0 cf-hover-surface0"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="icon-3-5" />
             </button>
           </div>
 
-          <h3 id="tour-step-title" className="font-display text-sm font-semibold text-ctp-text">
+          <h3 id="tour-step-title" className="font-display fs-sm fw-semibold text-ctp-text">
             {step.title}
           </h3>
-          <p id="tour-step-body" className="mt-1.5 text-xs leading-relaxed text-ctp-subtext0">
+          <p id="tour-step-body" className="mt-1 pt-1 fs-xs lh-relaxed text-ctp-subtext0">
             {renderRich(step.body)}
           </p>
 
-          <div className="mt-3.5 flex items-center gap-1" aria-hidden="true">
+          <div className="mt-3-5 d-flex align-items-center gap-1" aria-hidden="true">
             {tour.steps.map((s, i) => (
               <span
                 key={s.id + i}
-                className={`h-1 flex-1 rounded-full transition-colors ${
-                  i < stepIndex ? 'bg-ctp-blue/60' : i === stepIndex ? 'bg-ctp-blue' : 'bg-ctp-surface1'
+                className={`cf-progress-pill ${
+                  i < stepIndex ? 'bg-ctp-blue-60' : i === stepIndex ? 'bg-ctp-blue' : 'bg-ctp-surface1'
                 }`}
               />
             ))}
           </div>
 
-          <div className="mt-3.5 flex items-center justify-between gap-2">
+          <div className="mt-3-5 d-flex align-items-center justify-content-between gap-2">
             <button
               type="button"
               onClick={onOpenMenu}
-              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[11px] font-medium text-ctp-subtext0 transition-colors hover:bg-ctp-surface0/60 hover:text-ctp-text"
+              className="d-inline-flex align-items-center gap-1-5 rounded-2 px-2 py-1-5 fs-11 fw-medium text-ctp-subtext0 cf-hover-surface0"
             >
-              <LayoutList className="h-3.5 w-3.5" />
+              <LayoutList className="icon-3-5" />
               <span>Topics</span>
             </button>
 
-            <div className="flex items-center gap-1.5">
+            <div className="d-flex align-items-center gap-1-5">
               <button
                 type="button"
                 onClick={goBack}
                 disabled={isFirst}
-                className="inline-flex items-center gap-1 rounded-md border border-ctp-surface0 bg-ctp-base px-2.5 py-1.5 text-xs font-medium text-ctp-subtext1 transition-colors hover:bg-ctp-mantle disabled:opacity-40"
+                className="d-inline-flex align-items-center gap-1 rounded-2 border border-ctp-surface0 bg-ctp-base px-2-5 py-1-5 fs-xs fw-medium text-ctp-subtext1 cf-hover-mantle disabled-fade"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
+                <ArrowLeft className="icon-3-5" />
                 <span>Back</span>
               </button>
               <button
                 ref={nextRef}
                 type="button"
                 onClick={goNext}
-                className="inline-flex items-center gap-1.5 rounded-md bg-ctp-blue px-3 py-1.5 text-xs font-semibold text-ctp-base transition-colors hover:bg-ctp-lavender focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-blue"
+                className="d-inline-flex align-items-center gap-1-5 rounded-2 cf-btn-primary px-12px py-1-5 fs-xs fw-semibold cf-focus"
               >
                 <span>{isLast ? 'Done' : 'Next'}</span>
-                {isLast ? <Check className="h-3.5 w-3.5" /> : <ArrowRight className="h-3.5 w-3.5" />}
+                {isLast ? <Check className="icon-3-5" /> : <ArrowRight className="icon-3-5" />}
               </button>
             </div>
           </div>

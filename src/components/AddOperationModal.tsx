@@ -32,23 +32,23 @@ export function AddOperationModal({open, onClose, onSelectOperation}: AddOperati
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ctp-text/40 p-4 backdrop-blur-[2px]"
+      className="position-fixed top-0 start-0 w-100 h-100 z-50 d-flex align-items-center justify-content-center bg-backdrop-ctp p-3 backdrop-blur-2px"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-op-title"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-ctp-surface0 bg-ctp-base shadow-xl"
+        className="d-flex cf-modal-82vh w-100 max-w-2xl flex-column overflow-hidden rounded-xl border border-ctp-surface0 bg-ctp-base shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-ctp-surface0 px-5 py-4">
+        <div className="d-flex align-items-center justify-content-between border-bottom border-ctp-surface0 px-20px py-3">
           <div>
-            <h2 id="add-op-title" className="font-display text-base font-bold text-ctp-text">
+            <h2 id="add-op-title" className="font-display fs-base fw-bold text-ctp-text">
               Add Operation to Recipe
             </h2>
-            <p className="mt-0.5 text-xs text-ctp-subtext0">
+            <p className="mt-1 fs-xs text-ctp-subtext0">
               {ALGORITHMS.length} plugged-in modules · Select an algorithm to append it to your pipeline
             </p>
           </div>
@@ -56,16 +56,16 @@ export function AddOperationModal({open, onClose, onSelectOperation}: AddOperati
             type="button"
             onClick={onClose}
             aria-label="Close operations menu"
-            className="rounded-lg p-1.5 text-ctp-subtext0 hover:bg-ctp-surface0 hover:text-ctp-text"
+            className="rounded-3 p-1-5 text-ctp-subtext0 cf-hover-surface0-solid"
           >
-            <X className="h-5 w-5" />
+            <X className="icon-5" />
           </button>
         </div>
 
         {/* Search & Category Filter */}
-        <div className="flex flex-col gap-3 border-b border-ctp-surface0 bg-ctp-mantle/70 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-ctp-overlay2" />
+        <div className="d-flex flex-column gap-12px border-bottom border-ctp-surface0 bg-ctp-mantle-70 px-20px py-3-5 flex-sm-row align-items-sm-center justify-content-sm-between">
+          <div className="position-relative flex-grow-1">
+            <Search className="position-absolute cf-search-icon icon-3-5 text-ctp-overlay2" />
             <input
               type="search"
               autoFocus
@@ -73,20 +73,20 @@ export function AddOperationModal({open, onClose, onSelectOperation}: AddOperati
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search algorithms..."
               aria-label="Search algorithms"
-              className="w-full rounded-lg border border-ctp-surface0 bg-ctp-base py-2 pr-3 pl-8 text-xs text-ctp-text placeholder:text-ctp-overlay2 focus:border-ctp-blue focus:outline-none"
+              className="w-100 rounded-3 bg-ctp-base py-2 pe-3 cf-search-input fs-xs cf-field"
             />
           </div>
 
-          <div className="flex flex-wrap gap-1">
+          <div className="d-flex flex-wrap gap-1">
             {CATEGORIES.map((category) => (
               <button
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`rounded-2 px-2-5 py-1-5 fs-xs fw-medium text-nowrap flex-shrink-0 ${
                   selectedCategory === category
                     ? 'bg-ctp-text text-ctp-base'
-                    : 'bg-ctp-base text-ctp-subtext0 border border-ctp-surface0 hover:text-ctp-text'
+                    : 'bg-ctp-base text-ctp-subtext0 border border-ctp-surface0 cf-hover-text'
                 }`}
               >
                 {category}
@@ -96,25 +96,25 @@ export function AddOperationModal({open, onClose, onSelectOperation}: AddOperati
         </div>
 
         {/* Algorithm Options */}
-        <div className="flex-1 divide-y divide-ctp-surface0 overflow-y-auto">
+        <div className="flex-grow-1 cf-divide-y overflow-y-auto">
           {filtered.length === 0 ? (
-            <div className="p-8 text-center text-xs text-ctp-subtext0">
+            <div className="p-4 text-center fs-xs text-ctp-subtext0">
               No operations match "{query}".
             </div>
           ) : (
             filtered.map((algo) => (
               <div
                 key={algo.id}
-                className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-ctp-mantle"
+                className="d-flex align-items-center justify-content-between gap-3 px-20px py-3-5 cf-hover-mantle"
               >
                 <div className="min-w-0">
-                  <div className="flex items-baseline gap-2">
-                    <h3 className="text-sm font-semibold text-ctp-text">{algo.name}</h3>
-                    <span className="text-xs text-ctp-subtext0">
+                  <div className="d-flex align-items-baseline gap-2">
+                    <h3 className="fs-sm fw-semibold text-ctp-text">{algo.name}</h3>
+                    <span className="fs-xs text-ctp-subtext0">
                       {algo.category} · {algo.animationPattern}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-ctp-subtext0">{algo.summary}</p>
+                  <p className="mt-1 fs-xs text-ctp-subtext0">{algo.summary}</p>
                 </div>
 
                 <button
@@ -123,9 +123,9 @@ export function AddOperationModal({open, onClose, onSelectOperation}: AddOperati
                     onSelectOperation(algo);
                     onClose();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-ctp-blue px-3 py-2 text-xs font-semibold text-ctp-base transition-colors hover:bg-ctp-lavender whitespace-nowrap shrink-0"
+                  className="d-inline-flex align-items-center gap-1-5 rounded-3 cf-btn-primary px-12px py-2 fs-xs fw-semibold text-nowrap flex-shrink-0"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="icon-3-5" />
                   <span>Add</span>
                 </button>
               </div>

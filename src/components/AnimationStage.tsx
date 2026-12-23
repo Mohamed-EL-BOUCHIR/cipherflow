@@ -8,9 +8,6 @@ interface AnimationStageProps {
   totalSteps: number;
   frameIndex: number;
   isPlaying: boolean;
-
-
-  
   speed: 0.5 | 1 | 2;
   onSetFrameIndex: (idx: number) => void;
   onTogglePlay: () => void;
@@ -40,9 +37,9 @@ export function AnimationStage({
 }: AnimationStageProps) {
   if (!activeExecution) {
     return (
-      <section data-tour="animation" className="flex min-h-72 flex-col items-center justify-center rounded-xl border border-ctp-surface0 bg-ctp-base p-8 text-center">
-        <h2 className="font-display text-lg font-semibold text-ctp-text">Animation Stage</h2>
-        <p className="mt-2 max-w-md text-sm text-ctp-subtext0">
+      <section data-tour="animation" className="d-flex min-h-72 flex-column align-items-center justify-content-center rounded-xl border border-ctp-surface0 bg-ctp-base p-4 text-center">
+        <h2 className="font-display fs-lg fw-semibold text-ctp-text">Animation Stage</h2>
+        <p className="mt-2 max-w-md fs-sm text-ctp-subtext0">
           Click Add Operation in the Recipe panel above or load a saved recipe to watch text transform step by step.
         </p>
       </section>
@@ -56,54 +53,54 @@ export function AnimationStage({
   const Visualizer = algorithm.Visualizer;
 
   return (
-    <section data-tour="animation" className="flex flex-col overflow-hidden rounded-xl border border-ctp-surface0 bg-ctp-base">
+    <section data-tour="animation" className="d-flex flex-column overflow-hidden rounded-xl border border-ctp-surface0 bg-ctp-base">
       {/* Stage Header */}
-      <div data-tour="stage-header" className="flex flex-wrap items-center justify-between gap-4 border-b border-ctp-surface0 px-5 py-3.5">
+      <div data-tour="stage-header" className="d-flex flex-wrap align-items-center justify-content-between gap-3 border-bottom border-ctp-surface0 px-20px py-3-5">
         <div className="min-w-0">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-xs font-medium text-ctp-blue tabular-nums">
+          <div className="d-flex align-items-center gap-2-5">
+            <span className="font-monospace fs-xs fw-medium text-ctp-blue tabular-nums">
               Stage {activeStepIndex + 1} of {totalSteps}
             </span>
             <span aria-hidden="true" className="text-ctp-overlay1">·</span>
-            <h2 className="font-display text-base font-semibold text-ctp-text">
+            <h2 className="font-display fs-base fw-semibold text-ctp-text">
               {algorithm.name} {isInverted ? '(Decrypt)' : ''}
             </h2>
           </div>
-          <p className="mt-0.5 text-xs text-ctp-subtext0">
+          <p className="mt-1 fs-xs text-ctp-subtext0">
             {algorithm.category} · {algorithm.animationPattern} · {algorithm.complexity}
           </p>
         </div>
 
         {/* Multi-stage quick navigation */}
         {totalSteps > 1 && (
-          <div data-tour="stage-nav" className="flex items-center gap-1.5">
+          <div data-tour="stage-nav" className="d-flex align-items-center gap-1-5">
             <button
               type="button"
               disabled={activeStepIndex === 0}
               onClick={() => onSelectStep(activeStepIndex - 1)}
-              className="inline-flex items-center gap-1 rounded-md border border-ctp-surface0 bg-ctp-base px-2.5 py-1.5 text-xs font-medium text-ctp-subtext1 hover:bg-ctp-mantle disabled:opacity-40 whitespace-nowrap shrink-0"
+              className="d-inline-flex align-items-center gap-1 rounded-2 border border-ctp-surface0 bg-ctp-base px-2-5 py-1-5 fs-xs fw-medium text-ctp-subtext1 cf-hover-mantle disabled-fade text-nowrap flex-shrink-0"
             >
-              <ChevronLeft className="h-3.5 w-3.5" />
+              <ChevronLeft className="icon-3-5" />
               <span>Prev stage</span>
             </button>
             <button
               type="button"
               disabled={activeStepIndex >= totalSteps - 1}
               onClick={() => onSelectStep(activeStepIndex + 1)}
-              className="inline-flex items-center gap-1 rounded-md border border-ctp-surface0 bg-ctp-base px-2.5 py-1.5 text-xs font-medium text-ctp-subtext1 hover:bg-ctp-mantle disabled:opacity-40 whitespace-nowrap shrink-0"
+              className="d-inline-flex align-items-center gap-1 rounded-2 border border-ctp-surface0 bg-ctp-base px-2-5 py-1-5 fs-xs fw-medium text-ctp-subtext1 cf-hover-mantle disabled-fade text-nowrap flex-shrink-0"
             >
               <span>Next stage</span>
-              <ChevronRight className="h-3.5 w-3.5" />
+              <ChevronRight className="icon-3-5" />
             </button>
           </div>
         )}
       </div>
 
       {/* Animated Text Flow Transfer Strip: Input -> Stage -> Live Output */}
-      <div className="border-b border-ctp-surface0 bg-ctp-mantle/70 px-5 py-3">
-        <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex min-w-0 flex-1 flex-col rounded-md border border-ctp-surface0 bg-ctp-base px-3 py-2">
-            <span className="text-[10px] font-medium text-ctp-subtext0">Entering stage {activeStepIndex + 1}</span>
+      <div className="border-bottom border-ctp-surface0 bg-ctp-mantle-70 px-20px py-12px">
+        <div className="d-flex flex-column align-items-stretch gap-2 flex-sm-row align-items-sm-center justify-content-sm-between">
+          <div className="d-flex min-w-0 flex-grow-1 flex-column rounded-2 border border-ctp-surface0 bg-ctp-base px-12px py-2">
+            <span className="fs-2xs fw-medium text-ctp-subtext0">Entering stage {activeStepIndex + 1}</span>
             <AnimatePresence mode="wait">
               <motion.code
                 key={`in-${activeStepIndex}-${input}`}
@@ -111,7 +108,7 @@ export function AnimationStage({
                 animate={{opacity: 1, x: 0}}
                 exit={{opacity: 0, x: 8}}
                 transition={{duration: 0.2}}
-                className="mt-0.5 truncate font-mono text-xs font-semibold text-ctp-text"
+                className="mt-1 text-truncate font-monospace fs-xs fw-semibold text-ctp-text"
               >
                 {input || '""'}
               </motion.code>
@@ -119,21 +116,21 @@ export function AnimationStage({
           </div>
 
           {/* Animated directional transfer packet */}
-          <div className="flex items-center justify-center gap-1.5 px-2">
+          <div className="d-flex align-items-center justify-content-center gap-1-5 px-2">
             <motion.div
               key={`pulse-${activeStepIndex}-${safeFrameIndex}`}
               initial={{x: -10, opacity: 0.3}}
               animate={{x: 10, opacity: 1}}
               transition={{duration: 0.45, ease: [0.16, 1, 0.3, 1]}}
-              className="flex items-center gap-1 text-ctp-blue"
+              className="d-flex align-items-center gap-1 text-ctp-blue"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-ctp-blue" />
-              <ArrowRight className="h-4 w-4" />
+              <span className="d-inline-block rounded-circle bg-ctp-blue" style={{width: 6, height: 6}} />
+              <ArrowRight className="icon-4" />
             </motion.div>
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col rounded-md border border-ctp-blue/30 bg-ctp-blue/10 px-3 py-2">
-            <span className="text-[10px] font-medium text-ctp-blue">
+          <div className="d-flex min-w-0 flex-grow-1 flex-column rounded-2 border border-ctp-blue-30 bg-ctp-blue-10 px-12px py-2">
+            <span className="fs-2xs fw-medium text-ctp-blue">
               Leaving stage {activeStepIndex + 1} (Frame {safeFrameIndex + 1})
             </span>
             <AnimatePresence mode="wait">
@@ -143,7 +140,7 @@ export function AnimationStage({
                 animate={{opacity: 1, y: 0}}
                 exit={{opacity: 0, y: -4}}
                 transition={{duration: 0.18}}
-                className="mt-0.5 truncate font-mono text-xs font-semibold text-ctp-blue"
+                className="mt-1 text-truncate font-monospace fs-xs fw-semibold text-ctp-blue"
               >
                 {currentFrame.outputSoFar || '""'}
               </motion.code>
@@ -153,7 +150,7 @@ export function AnimationStage({
       </div>
 
       {/* Main Visualization Canvas */}
-      <div className="min-h-60 bg-ctp-mantle/40 px-5 py-4">
+      <div className="min-h-60 bg-ctp-mantle-40 px-20px py-3">
         <AnimatePresence mode="wait">
           <motion.div
             key={`viz-${activeExecution.step.instanceId}-${activeStepIndex}-${isInverted}`}
@@ -174,22 +171,22 @@ export function AnimationStage({
       </div>
 
       {/* Step Explanation & Playback Deck */}
-      <div className="border-t border-ctp-surface0 bg-ctp-base px-5 py-4">
-        <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+      <div className="border-top border-ctp-surface0 bg-ctp-base px-20px py-3">
+        <div className="mb-3 d-flex flex-column justify-content-between gap-2 flex-sm-row align-items-sm-baseline">
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-semibold text-ctp-blue tabular-nums">
+            <div className="d-flex align-items-center gap-2">
+              <span className="font-monospace fs-xs fw-semibold text-ctp-blue tabular-nums">
                 Frame {safeFrameIndex + 1}/{totalFrames}
               </span>
               <span aria-hidden="true" className="text-ctp-overlay1">·</span>
-              <span className="text-sm font-semibold text-ctp-text">{currentFrame.title}</span>
+              <span className="fs-sm fw-semibold text-ctp-text">{currentFrame.title}</span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-ctp-subtext0">{currentFrame.explanation}</p>
+            <p className="mt-1 fs-xs lh-relaxed text-ctp-subtext0">{currentFrame.explanation}</p>
           </div>
         </div>
 
         {/* Scrubber + Controls */}
-        <div data-tour="playback" className="flex flex-col gap-3">
+        <div data-tour="playback" className="d-flex flex-column gap-12px">
           <input
             type="range"
             min={0}
@@ -197,34 +194,34 @@ export function AnimationStage({
             value={safeFrameIndex}
             onChange={(e) => onSetFrameIndex(Number(e.target.value))}
             aria-label="Animation frame scrubber"
-            className="h-1.5 w-full cursor-pointer accent-ctp-blue"
+            className="cf-range"
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5">
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-12px">
+            <div className="d-flex align-items-center gap-1-5">
               <button
                 type="button"
                 onClick={onResetFrame}
                 aria-label="Reset to first frame"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ctp-surface0 bg-ctp-base text-ctp-subtext1 hover:bg-ctp-mantle"
+                className="d-inline-flex btn-square-9 align-items-center justify-content-center rounded-3 border border-ctp-surface0 bg-ctp-base text-ctp-subtext1 cf-hover-mantle"
               >
-                <RotateCcw className="h-4 w-4" />
+                <RotateCcw className="icon-4" />
               </button>
               <button
                 type="button"
                 disabled={safeFrameIndex === 0}
                 onClick={onStepBack}
                 aria-label="Step backward"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ctp-surface0 bg-ctp-base text-ctp-subtext1 hover:bg-ctp-mantle disabled:opacity-40"
+                className="d-inline-flex btn-square-9 align-items-center justify-content-center rounded-3 border border-ctp-surface0 bg-ctp-base text-ctp-subtext1 cf-hover-mantle disabled-fade"
               >
-                <SkipBack className="h-4 w-4" />
+                <SkipBack className="icon-4" />
               </button>
               <button
                 type="button"
                 onClick={onTogglePlay}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-ctp-text px-4 text-xs font-semibold text-ctp-base hover:bg-ctp-subtext1 whitespace-nowrap shrink-0"
+                className="d-inline-flex h-9 align-items-center gap-2 rounded-3 cf-btn-dark px-3 fs-xs fw-semibold text-nowrap flex-shrink-0"
               >
-                {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                {isPlaying ? <Pause className="icon-3-5" /> : <Play className="icon-3-5" />}
                 <span>{isPlaying ? 'Pause' : 'Play'}</span>
               </button>
               <button
@@ -232,23 +229,23 @@ export function AnimationStage({
                 disabled={safeFrameIndex >= totalFrames - 1}
                 onClick={onStepForward}
                 aria-label="Step forward"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ctp-surface0 bg-ctp-base text-ctp-subtext1 hover:bg-ctp-mantle disabled:opacity-40"
+                className="d-inline-flex btn-square-9 align-items-center justify-content-center rounded-3 border border-ctp-surface0 bg-ctp-base text-ctp-subtext1 cf-hover-mantle disabled-fade"
               >
-                <SkipForward className="h-4 w-4" />
+                <SkipForward className="icon-4" />
               </button>
             </div>
 
             {/* Playback Speed */}
-            <div data-tour="speed" className="flex items-center gap-1 rounded-lg bg-ctp-surface0 p-1">
+            <div data-tour="speed" className="d-flex align-items-center gap-1 rounded-3 bg-ctp-surface0 p-1">
               {SPEEDS.map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => onChangeSpeed(s)}
-                  className={`rounded-md px-2.5 py-1 font-mono text-xs font-medium transition-colors tabular-nums ${
+                  className={`rounded-2 px-2-5 py-1 font-monospace fs-xs fw-medium tabular-nums ${
                     speed === s
                       ? 'bg-ctp-base text-ctp-text shadow-sm'
-                      : 'text-ctp-subtext0 hover:text-ctp-text'
+                      : 'text-ctp-subtext0 cf-hover-text'
                   }`}
                 >
                   {s}x

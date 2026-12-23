@@ -125,23 +125,23 @@ export function RecipePipeline({
         }
       }}
       onDrop={handleContainerDrop}
-      className={`rounded-xl border bg-ctp-base p-4 transition-colors ${
-        isContainerDragOver ? 'border-ctp-blue ring-2 ring-ctp-blue/25' : 'border-ctp-surface0'
+      className={`rounded-xl border bg-ctp-base p-3 ${
+        isContainerDragOver ? 'border-ctp-blue ring-ctp-blue-25' : 'border-ctp-surface0'
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h2 className="font-display text-sm font-semibold text-ctp-text">Recipe</h2>
-          <span className="text-xs text-ctp-subtext0 tabular-nums">
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-12px pb-12px">
+        <div className="d-flex flex-wrap align-items-baseline gap-12px">
+          <h2 className="font-display fs-sm fw-semibold text-ctp-text">Recipe</h2>
+          <span className="fs-xs text-ctp-subtext0 tabular-nums">
             {executedSteps.length} {executedSteps.length === 1 ? 'operation' : 'operations'}
             {isDecryptMode ? ' · Decrypting in reverse execution order' : ' · Executing left to right'}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="d-flex flex-wrap align-items-center gap-2">
           {justSavedName && (
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-ctp-green">
-              <Check className="h-3.5 w-3.5" />
+            <span className="d-inline-flex align-items-center gap-1 fs-xs fw-medium text-ctp-green">
+              <Check className="icon-3-5" />
               <span>Saved "{justSavedName}"</span>
             </span>
           )}
@@ -149,25 +149,25 @@ export function RecipePipeline({
           {executedSteps.length > 0 && (
             <>
               {/* Encrypt / Decrypt Mode Toggle */}
-              <div data-tour="decrypt-toggle" className="flex items-center gap-0.5 rounded-md bg-ctp-surface0 p-0.5">
+              <div data-tour="decrypt-toggle" className="d-flex align-items-center gap-0-5 rounded-2 bg-ctp-surface0 p-0-5">
                 <button
                   type="button"
                   onClick={() => onToggleDecryptMode(false)}
-                  className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
-                    !isDecryptMode ? 'bg-ctp-base text-ctp-text shadow-sm' : 'text-ctp-subtext0 hover:text-ctp-text'
+                  className={`d-inline-flex align-items-center gap-1 rounded-1 px-2-5 py-1 fs-xs fw-medium text-nowrap ${
+                    !isDecryptMode ? 'bg-ctp-base text-ctp-text shadow-sm' : 'text-ctp-subtext0 cf-hover-text'
                   }`}
                 >
-                  <Lock className="h-3 w-3" />
+                  <Lock className="icon-3" />
                   <span>Encrypt</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onToggleDecryptMode(true)}
-                  className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
-                    isDecryptMode ? 'bg-ctp-peach text-ctp-base shadow-sm' : 'text-ctp-subtext0 hover:text-ctp-text'
+                  className={`d-inline-flex align-items-center gap-1 rounded-1 px-2-5 py-1 fs-xs fw-medium text-nowrap ${
+                    isDecryptMode ? 'bg-ctp-peach text-ctp-base shadow-sm' : 'text-ctp-subtext0 cf-hover-text'
                   }`}
                 >
-                  <Unlock className="h-3 w-3" />
+                  <Unlock className="icon-3" />
                   <span>Decrypt</span>
                 </button>
               </div>
@@ -179,9 +179,9 @@ export function RecipePipeline({
                   data-tour="reverse-order"
                   onClick={onReverseOperations}
                   title="Reverse the order of operations in this recipe"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-ctp-surface0 bg-ctp-base px-2.5 py-1.5 text-xs font-medium text-ctp-subtext1 transition-colors hover:bg-ctp-mantle whitespace-nowrap shrink-0"
+                  className="d-inline-flex align-items-center gap-1-5 rounded-2 border border-ctp-surface0 bg-ctp-base px-2-5 py-1-5 fs-xs fw-medium text-ctp-subtext1 cf-hover-mantle text-nowrap flex-shrink-0"
                 >
-                  <ArrowLeftRight className="h-3.5 w-3.5 text-ctp-subtext0" />
+                  <ArrowLeftRight className="icon-3-5 text-ctp-subtext0" />
                   <span>Reverse Order</span>
                 </button>
               )}
@@ -193,9 +193,9 @@ export function RecipePipeline({
                   setJustSavedName(null);
                 }}
                 data-tour="save-recipe"
-                className="inline-flex items-center gap-1.5 rounded-md border border-ctp-blue/30 bg-ctp-blue/10 px-2.5 py-1.5 text-xs font-semibold text-ctp-blue transition-colors hover:border-ctp-blue hover:bg-ctp-blue/20 whitespace-nowrap shrink-0"
+                className="d-inline-flex align-items-center gap-1-5 rounded-2 cf-btn-soft-blue px-2-5 py-1-5 fs-xs fw-semibold text-nowrap flex-shrink-0"
               >
-                <Bookmark className="h-3.5 w-3.5" />
+                <Bookmark className="icon-3-5" />
                 <span>Save as Recipe</span>
               </button>
             </>
@@ -208,7 +208,7 @@ export function RecipePipeline({
                 setIsSaving(false);
                 onClearRecipe();
               }}
-              className="px-2 py-1.5 text-xs font-medium text-ctp-subtext0 transition-colors hover:text-ctp-red whitespace-nowrap shrink-0"
+              className="px-2 py-1-5 fs-xs fw-medium text-ctp-subtext0 cf-hover-red text-nowrap flex-shrink-0"
             >
               Clear
             </button>
@@ -220,10 +220,10 @@ export function RecipePipeline({
       {isSaving && executedSteps.length > 0 && (
         <form
           onSubmit={handleConfirmSave}
-          className="mb-3 flex flex-col gap-2.5 rounded-lg border border-ctp-blue/30 bg-ctp-blue/10 p-3 sm:flex-row sm:items-end"
+          className="mb-12px d-flex flex-column gap-2-5 rounded-3 border border-ctp-blue-30 bg-ctp-blue-10 p-12px flex-sm-row align-items-sm-end"
         >
-          <label className="flex flex-1 flex-col gap-1 text-xs">
-            <span className="font-medium text-ctp-subtext1">Recipe name</span>
+          <label className="d-flex flex-grow-1 flex-column gap-1 fs-xs">
+            <span className="fw-medium text-ctp-subtext1">Recipe name</span>
             <input
               type="text"
               required
@@ -231,30 +231,30 @@ export function RecipePipeline({
               value={recipeName}
               onChange={(e) => setRecipeName(e.target.value)}
               placeholder="e.g., Shift + Base64 Payload"
-              className="rounded-md border border-ctp-surface0 bg-ctp-base px-2.5 py-1.5 text-xs text-ctp-text placeholder:text-ctp-overlay2 focus:border-ctp-blue focus:outline-none"
+              className="rounded-2 bg-ctp-base px-2-5 py-1-5 fs-xs cf-field"
             />
           </label>
-          <label className="flex flex-1 flex-col gap-1 text-xs">
-            <span className="font-medium text-ctp-subtext1">Description (optional)</span>
+          <label className="d-flex flex-grow-1 flex-column gap-1 fs-xs">
+            <span className="fw-medium text-ctp-subtext1">Description (optional)</span>
             <input
               type="text"
               value={recipeDesc}
               onChange={(e) => setRecipeDesc(e.target.value)}
               placeholder="What does this chain demonstrate?"
-              className="rounded-md border border-ctp-surface0 bg-ctp-base px-2.5 py-1.5 text-xs text-ctp-text placeholder:text-ctp-overlay2 focus:border-ctp-blue focus:outline-none"
+              className="rounded-2 bg-ctp-base px-2-5 py-1-5 fs-xs cf-field"
             />
           </label>
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="d-flex align-items-center gap-1-5 flex-shrink-0">
             <button
               type="submit"
-              className="rounded-md bg-ctp-blue px-3 py-1.5 text-xs font-semibold text-ctp-base hover:bg-ctp-lavender whitespace-nowrap"
+              className="rounded-2 cf-btn-primary px-12px py-1-5 fs-xs fw-semibold text-nowrap"
             >
               Save
             </button>
             <button
               type="button"
               onClick={() => setIsSaving(false)}
-              className="rounded-md border border-ctp-surface0 bg-ctp-base px-3 py-1.5 text-xs font-medium text-ctp-subtext1 hover:bg-ctp-mantle whitespace-nowrap"
+              className="rounded-2 border border-ctp-surface0 bg-ctp-base px-12px py-1-5 fs-xs fw-medium text-ctp-subtext1 cf-hover-mantle text-nowrap"
             >
               Cancel
             </button>
@@ -263,20 +263,20 @@ export function RecipePipeline({
       )}
 
       {executedSteps.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-ctp-surface0 bg-ctp-mantle/60 px-4 py-8 text-center">
-          <p className="text-xs text-ctp-subtext0">
+        <div className="d-flex flex-column align-items-center justify-content-center rounded-3 border border-dashed border-ctp-surface0 bg-ctp-mantle-60 px-3 py-4 text-center">
+          <p className="py-2 fs-xs text-ctp-subtext0">
             Your recipe is empty. Drag an operation or recipe from the sidebar, or click + to start.
           </p>
         </div>
       ) : (
-        <div className="flex flex-wrap items-stretch gap-3">
+        <div className="d-flex flex-wrap align-items-stretch gap-12px">
           {executedSteps.map((item, idx) => {
             const isSelected = idx === activeStepIndex;
             const isCardDragOver = dragOverIdx === idx;
             const {step, effectiveParams, isInverted, algorithm, trace, input, output} = item;
 
             return (
-              <div key={`${step.instanceId}-${idx}`} className="flex items-center gap-3">
+              <div key={`${step.instanceId}-${idx}`} className="d-flex align-items-center gap-12px">
                 <div
                   draggable={!isDecryptMode}
                   onDragStart={(e) => {
@@ -332,42 +332,42 @@ export function RecipePipeline({
                     }
                   }}
                   data-tour={idx === 0 ? 'step-card' : undefined}
-                  className={`flex min-w-60 max-w-72 cursor-pointer flex-col justify-between rounded-lg border p-3 transition-colors ${
+                  className={`cf-step-card d-flex flex-column justify-content-between rounded-3 border p-12px ${
                     isCardDragOver
-                      ? 'border-ctp-blue ring-2 ring-ctp-blue/40 bg-ctp-blue/10'
+                      ? 'border-ctp-blue ring-ctp-blue-40 bg-ctp-blue-10'
                       : isSelected
                         ? isDecryptMode
-                          ? 'border-ctp-peach bg-ctp-yellow/10'
-                          : 'border-ctp-blue bg-ctp-blue/10'
+                          ? 'border-ctp-peach bg-ctp-yellow-10'
+                          : 'border-ctp-blue bg-ctp-blue-10'
                         : step.enabled
-                          ? 'border-ctp-surface0 bg-ctp-base hover:border-ctp-surface1'
+                          ? 'border-ctp-surface0 bg-ctp-base cf-hover-card-subtle'
                           : 'border-ctp-surface0 bg-ctp-mantle opacity-65'
                   }`}
                 >
                   {/* Step Header */}
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="d-flex align-items-start justify-content-between gap-2">
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
+                      <div className="d-flex align-items-center gap-1-5">
                         {!isDecryptMode && (
-                          <GripVertical className="h-3.5 w-3.5 shrink-0 cursor-grab text-ctp-overlay1 active:cursor-grabbing" />
+                          <GripVertical className="icon-3-5 flex-shrink-0 text-ctp-overlay1" />
                         )}
-                        <span className="font-mono text-xs font-medium text-ctp-overlay2 tabular-nums">
+                        <span className="font-monospace fs-xs fw-medium text-ctp-overlay2 tabular-nums">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
-                        <span className="truncate text-sm font-semibold text-ctp-text">
+                        <span className="text-truncate fs-sm fw-semibold text-ctp-text">
                           {algorithm.name}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[11px] text-ctp-subtext0 tabular-nums">
+                      <p className="mt-1 fs-11 text-ctp-subtext0 tabular-nums">
                         {step.enabled ? `${trace.frames.length} frames` : 'Bypassed'} ·{' '}
                         {isInverted ? 'Inverted' : algorithm.category}
                       </p>
                     </div>
 
-                    {/* Step Actions (disabled reordering while in auto-reversed Decrypt preview to keep source order clean) */}
+                    {/* Step Actions */}
                     <div
                       data-tour={idx === 0 ? 'step-actions' : undefined}
-                      className="flex items-center gap-0.5 shrink-0"
+                      className="d-flex align-items-center gap-0-5 flex-shrink-0"
                       onClick={(e) => e.stopPropagation()}
                     >
                       {!isDecryptMode && (
@@ -377,18 +377,18 @@ export function RecipePipeline({
                             disabled={idx === 0}
                             onClick={() => onMoveStep(idx, -1)}
                             aria-label="Move step earlier"
-                            className="rounded p-1 text-ctp-overlay2 hover:bg-ctp-surface0 hover:text-ctp-subtext1 disabled:opacity-30"
+                            className="rounded-1 p-1 text-ctp-overlay2 cf-hover-surface0-solid disabled-fade-30"
                           >
-                            <ArrowUp className="h-3.5 w-3.5" />
+                            <ArrowUp className="icon-3-5" />
                           </button>
                           <button
                             type="button"
                             disabled={idx === executedSteps.length - 1}
                             onClick={() => onMoveStep(idx, 1)}
                             aria-label="Move step later"
-                            className="rounded p-1 text-ctp-overlay2 hover:bg-ctp-surface0 hover:text-ctp-subtext1 disabled:opacity-30"
+                            className="rounded-1 p-1 text-ctp-overlay2 cf-hover-surface0-solid disabled-fade-30"
                           >
-                            <ArrowDown className="h-3.5 w-3.5" />
+                            <ArrowDown className="icon-3-5" />
                           </button>
                         </>
                       )}
@@ -396,43 +396,43 @@ export function RecipePipeline({
                         type="button"
                         onClick={() => onToggleStep(step.instanceId)}
                         aria-label={step.enabled ? 'Disable step' : 'Enable step'}
-                        className="rounded p-1 text-ctp-overlay2 hover:bg-ctp-surface0 hover:text-ctp-subtext1"
+                        className="rounded-1 p-1 text-ctp-overlay2 cf-hover-surface0-solid"
                       >
-                        {step.enabled ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                        {step.enabled ? <Eye className="icon-3-5" /> : <EyeOff className="icon-3-5" />}
                       </button>
                       <button
                         type="button"
                         onClick={() => onRemoveStep(step.instanceId)}
                         aria-label="Remove step"
-                        className="rounded p-1 text-ctp-overlay2 hover:bg-ctp-red/10 hover:text-ctp-red"
+                        className="rounded-1 p-1 text-ctp-overlay2 cf-hover-red-soft"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="icon-3-5" />
                       </button>
                     </div>
                   </div>
 
                   {/* Mini animated text pass-through preview */}
-                  <div className="mt-2.5 flex items-center justify-between gap-1.5 rounded-md border border-ctp-surface0 bg-ctp-mantle px-2.5 py-1.5 font-mono text-[11px]">
-                    <span className="truncate text-ctp-subtext0">{truncateMiddle(input, 10)}</span>
-                    <ArrowRight className="h-3 w-3 shrink-0 text-ctp-blue" />
-                    <span className="truncate font-semibold text-ctp-text">{truncateMiddle(output, 10)}</span>
+                  <div className="mt-2-5 d-flex align-items-center justify-content-between gap-1-5 rounded-2 border border-ctp-surface0 bg-ctp-mantle px-2-5 py-1-5 font-monospace fs-11">
+                    <span className="text-truncate text-ctp-subtext0">{truncateMiddle(input, 10)}</span>
+                    <ArrowRight className="icon-3 flex-shrink-0 text-ctp-blue" />
+                    <span className="text-truncate fw-semibold text-ctp-text">{truncateMiddle(output, 10)}</span>
                   </div>
 
                   {/* Auto-generated parameter controls */}
                   {algorithm.paramSchema.length > 0 && (
                     <div
                       data-tour={idx === 0 ? 'step-params' : undefined}
-                      className="mt-3 flex flex-col gap-2 border-t border-ctp-surface0 pt-2.5"
+                      className="mt-12px d-flex flex-column gap-2 border-top border-ctp-surface0 pt-2-5"
                       onClick={(e) => e.stopPropagation()}
                     >
                       {algorithm.paramSchema.map((field) => {
                         const value = effectiveParams[field.key];
                         if (field.type === 'number') {
                           return (
-                            <label key={field.key} className="flex flex-col gap-1 text-xs">
-                              <div className="flex items-center justify-between text-ctp-subtext0">
+                            <label key={field.key} className="d-flex flex-column gap-1 fs-xs">
+                              <div className="d-flex align-items-center justify-content-between text-ctp-subtext0">
                                 <span>{field.label}</span>
-                                <span className="font-mono font-semibold text-ctp-text tabular-nums">
+                                <span className="font-monospace fw-semibold text-ctp-text tabular-nums">
                                   {value} {field.unit ?? ''}
                                 </span>
                               </div>
@@ -445,7 +445,7 @@ export function RecipePipeline({
                                 onChange={(e) =>
                                   onUpdateParam(step.instanceId, field.key, Number(e.target.value))
                                 }
-                                className="h-1.5 w-full cursor-pointer accent-ctp-blue"
+                                className="cf-range"
                               />
                             </label>
                           );
@@ -453,28 +453,28 @@ export function RecipePipeline({
 
                         if (field.type === 'text') {
                           return (
-                            <label key={field.key} className="flex items-center justify-between gap-2 text-xs">
-                              <span className="text-ctp-subtext0 whitespace-nowrap">{field.label}</span>
+                            <label key={field.key} className="d-flex align-items-center justify-content-between gap-2 fs-xs">
+                              <span className="text-ctp-subtext0 text-nowrap">{field.label}</span>
                               <input
                                 type="text"
                                 value={String(value ?? '')}
                                 placeholder={field.placeholder}
                                 onChange={(e) => onUpdateParam(step.instanceId, field.key, e.target.value)}
-                                className="w-24 rounded border border-ctp-surface0 bg-ctp-base px-2 py-1 font-mono text-xs text-ctp-text focus:border-ctp-blue focus:outline-none"
+                                className="w-24 rounded-1 bg-ctp-base px-2 py-1 font-monospace fs-xs cf-field"
                               />
                             </label>
                           );
                         }
 
                         return (
-                          <label key={field.key} className="flex items-center justify-between gap-2 text-xs">
+                          <label key={field.key} className="d-flex align-items-center justify-content-between gap-2 fs-xs">
                             <span className="text-ctp-subtext0">{field.label}</span>
                             <input
                               type="checkbox"
                               disabled={isDecryptMode && field.key === 'decode'}
                               checked={Boolean(value)}
                               onChange={(e) => onUpdateParam(step.instanceId, field.key, e.target.checked)}
-                              className="h-4 w-4 cursor-pointer rounded border-ctp-surface1 accent-ctp-blue disabled:opacity-60"
+                              className="cf-checkbox rounded-1"
                             />
                           </label>
                         );
@@ -485,16 +485,16 @@ export function RecipePipeline({
 
                 {/* Animated connector arrow between stages */}
                 {idx < executedSteps.length - 1 && (
-                  <div className="hidden flex-col items-center gap-1 sm:flex">
+                  <div className="d-none flex-column align-items-center gap-1 d-sm-flex">
                     <motion.div
                       animate={{
                         x: isSelected ? [0, 4, 0] : 0,
                         opacity: isSelected ? 1 : 0.45,
                       }}
                       transition={{repeat: isSelected ? Infinity : 0, duration: 1.2}}
-                      className="flex items-center text-ctp-blue"
+                      className="d-flex align-items-center text-ctp-blue"
                     >
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="icon-4" />
                     </motion.div>
                   </div>
                 )}

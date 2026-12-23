@@ -11,26 +11,26 @@ interface TopBarProps {
 
 export function TopBar({isPlaying, canPlay, onTogglePlay, onOpenGuide}: TopBarProps) {
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-ctp-surface0 bg-ctp-base/95 px-6 backdrop-blur-md">
+    <header className="position-sticky top-0 cf-topbar d-flex align-items-center justify-content-between gap-3 border-bottom border-ctp-surface0 px-4">
       {/* Brand wordmark -> back to the landing page (index.html) */}
       <a
         href="./"
-        className="font-display text-lg font-bold tracking-tight text-ctp-text whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-blue"
+        className="font-display fs-lg fw-bold tracking-tight text-ctp-text text-nowrap flex-shrink-0 cf-focus"
       >
         CipherFlow
       </a>
 
       {/* Theme switch + global play control */}
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div className="d-flex align-items-center gap-2 flex-shrink-0">
         <button
           type="button"
           onClick={onOpenGuide}
           title="Open the interactive guide"
           aria-label="Open the interactive guide"
-          className="inline-flex items-center gap-2 rounded-lg border border-ctp-surface1 bg-ctp-base px-2.5 py-2 sm:px-3 text-xs font-semibold text-ctp-subtext1 transition-colors hover:border-ctp-blue hover:text-ctp-blue whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-blue"
+          className="d-inline-flex align-items-center gap-2 rounded-3 border border-ctp-surface1 bg-ctp-base px-2-5 py-2 fs-xs fw-semibold text-ctp-subtext1 cf-hover-outline-blue text-nowrap flex-shrink-0 cf-focus"
         >
-          <Compass className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Guide</span>
+          <Compass className="icon-3-5" />
+          <span className="d-none d-sm-inline">Guide</span>
         </button>
         <ThemeToggle />
         <button
@@ -38,9 +38,9 @@ export function TopBar({isPlaying, canPlay, onTogglePlay, onOpenGuide}: TopBarPr
           data-tour="play"
           disabled={!canPlay}
           onClick={onTogglePlay}
-          className="inline-flex items-center gap-2 rounded-lg bg-ctp-blue px-4 py-2 text-xs font-semibold text-ctp-base transition-colors hover:bg-ctp-lavender disabled:cursor-not-allowed disabled:bg-ctp-surface1 disabled:text-ctp-overlay1 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-blue"
+          className="d-inline-flex align-items-center gap-2 rounded-3 cf-btn-primary px-3 py-2 fs-xs fw-semibold text-nowrap flex-shrink-0 cf-focus"
         >
-          {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+          {isPlaying ? <Pause className="icon-3-5" /> : <Play className="icon-3-5" />}
           <span>{isPlaying ? 'Pause' : 'Start Recipe'}</span>
         </button>
       </div>

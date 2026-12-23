@@ -57,19 +57,19 @@ export function WorkbenchSidebar({
       <aside
         data-tour="sidebar"
         aria-label="Workbench sidebar (collapsed)"
-        className="flex shrink-0 flex-row items-center justify-between gap-2 border-b border-ctp-surface0 bg-ctp-base px-3 py-2 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:w-12 lg:flex-col lg:justify-start lg:border-r lg:border-b-0 lg:px-0 lg:py-3"
+        className="cf-sidebar-rail d-flex flex-shrink-0 flex-row align-items-center justify-content-between gap-2 px-12px py-2 flex-lg-column justify-content-lg-start px-lg-0 py-lg-3"
       >
         <button
           type="button"
           onClick={() => setSidebarOpen(true)}
           title="Expand sidebar"
           aria-label="Expand sidebar"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-ctp-subtext0 transition-colors hover:bg-ctp-surface0/60 hover:text-ctp-text"
+          className="d-inline-flex btn-square-8 align-items-center justify-content-center rounded-3 text-ctp-subtext0 cf-hover-surface0"
         >
-          <PanelLeftOpen className="h-4 w-4" />
+          <PanelLeftOpen className="icon-4" />
         </button>
 
-        <div className="flex items-center gap-2 lg:mt-2 lg:flex-col">
+        <div className="d-flex align-items-center gap-2 mt-lg-2 flex-lg-column">
           <button
             type="button"
             onClick={() => {
@@ -78,9 +78,9 @@ export function WorkbenchSidebar({
             }}
             title={`Operations (${ALGORITHMS.length})`}
             aria-label="Open Operations section"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-ctp-subtext0 transition-colors hover:bg-ctp-surface0/60 hover:text-ctp-blue"
+            className="d-inline-flex btn-square-8 align-items-center justify-content-center rounded-3 text-ctp-subtext0 cf-hover-surface0 cf-hover-blue"
           >
-            <Cpu className="h-4 w-4" />
+            <Cpu className="icon-4" />
           </button>
           <button
             type="button"
@@ -90,9 +90,9 @@ export function WorkbenchSidebar({
             }}
             title={`Recipes (${allRecipes.length})`}
             aria-label="Open Recipes section"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-ctp-subtext0 transition-colors hover:bg-ctp-surface0/60 hover:text-ctp-blue"
+            className="d-inline-flex btn-square-8 align-items-center justify-content-center rounded-3 text-ctp-subtext0 cf-hover-surface0 cf-hover-blue"
           >
-            <BookMarked className="h-4 w-4" />
+            <BookMarked className="icon-4" />
           </button>
         </div>
       </aside>
@@ -103,11 +103,11 @@ export function WorkbenchSidebar({
     <aside
       data-tour="sidebar"
       aria-label="Workbench sidebar"
-      className="flex w-full shrink-0 flex-col border-b border-ctp-surface0 bg-ctp-base lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:w-72 lg:border-r lg:border-b-0"
+      className="cf-sidebar d-flex flex-shrink-0 flex-column"
     >
       {/* Sidebar Header */}
-      <div className="flex items-center justify-between border-b border-ctp-surface0 px-4 py-2.5">
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ctp-overlay2">
+      <div className="d-flex align-items-center justify-content-between border-bottom border-ctp-surface0 px-3 py-2-5">
+        <span className="font-monospace fs-2xs fw-semibold text-uppercase tracking-kicker text-ctp-overlay2">
           Library
         </span>
         <button
@@ -115,56 +115,56 @@ export function WorkbenchSidebar({
           onClick={() => setSidebarOpen(false)}
           title="Collapse sidebar"
           aria-label="Collapse sidebar"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-ctp-subtext0 transition-colors hover:bg-ctp-surface0/60 hover:text-ctp-text"
+          className="d-inline-flex btn-square-7 align-items-center justify-content-center rounded-2 text-ctp-subtext0 cf-hover-surface0"
         >
-          <PanelLeftClose className="h-4 w-4" />
+          <PanelLeftClose className="icon-4" />
         </button>
       </div>
 
       {/* Scrollable Sections */}
-      <div className="flex-1 divide-y divide-ctp-surface0 overflow-y-auto">
+      <div className="flex-grow-1 cf-divide-y overflow-y-auto">
         {/* Retractable Section 1: Operations */}
         <div data-tour="operations">
           <button
             type="button"
             onClick={() => setOperationsOpen((prev) => !prev)}
             aria-expanded={operationsOpen}
-            className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-ctp-mantle/60"
+            className="d-flex w-100 align-items-center justify-content-between px-3 py-12px text-start cf-hover-mantle-60"
           >
-            <span className="flex items-center gap-2">
-              <Cpu className="h-3.5 w-3.5 text-ctp-blue" />
-              <span className="font-display text-xs font-semibold text-ctp-text">Operations</span>
-              <span className="rounded-full bg-ctp-surface0/70 px-1.5 py-0.5 font-mono text-[10px] text-ctp-subtext0 tabular-nums">
+            <span className="d-flex align-items-center gap-2">
+              <Cpu className="icon-3-5 text-ctp-blue" />
+              <span className="font-display fs-xs fw-semibold text-ctp-text">Operations</span>
+              <span className="rounded-pill bg-ctp-surface0-70 px-1-5 py-0-5 font-monospace fs-2xs text-ctp-subtext0 tabular-nums">
                 {ALGORITHMS.length}
               </span>
             </span>
             <ChevronDown
-              className={`h-3.5 w-3.5 text-ctp-subtext0 transition-transform ${
-                operationsOpen ? 'rotate-0' : '-rotate-90'
+              className={`icon-3-5 text-ctp-subtext0 chevron-transition ${
+                operationsOpen ? 'rotate-0' : 'rotate-neg-90'
               }`}
             />
           </button>
 
           {operationsOpen && (
-            <div className="px-3 pb-4">
-              <div className="relative mb-2.5">
-                <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-ctp-overlay2" />
+            <div className="px-12px pb-3">
+              <div className="position-relative mb-2-5">
+                <Search className="position-absolute cf-search-icon icon-3-5 text-ctp-overlay2" />
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter operations..."
                   aria-label="Filter operations"
-                  className="w-full rounded-lg border border-ctp-surface0 bg-ctp-mantle py-1.5 pr-2.5 pl-8 text-xs text-ctp-text placeholder:text-ctp-overlay2 focus:border-ctp-blue focus:outline-none"
+                  className="w-100 rounded-3 bg-ctp-mantle py-1-5 pe-2-5 cf-search-input fs-xs cf-field"
                 />
               </div>
 
               {filteredAlgorithms.length === 0 ? (
-                <p className="py-3 text-center text-xs text-ctp-subtext0">
+                <p className="py-12px text-center fs-xs text-ctp-subtext0">
                   No operations match "{query}".
                 </p>
               ) : (
-                <ul className="space-y-1.5">
+                <ul className="d-flex flex-column gap-1-5">
                   {filteredAlgorithms.map((algo) => (
                     <li
                       key={algo.id}
@@ -173,13 +173,13 @@ export function WorkbenchSidebar({
                         e.dataTransfer.setData(DRAG_OP_MIME, algo.id);
                         e.dataTransfer.effectAllowed = 'copy';
                       }}
-                      className="group flex cursor-grab items-center justify-between gap-2 rounded-lg border border-ctp-surface0/70 bg-ctp-mantle/60 px-2.5 py-2 transition-colors hover:border-ctp-blue/40 hover:bg-ctp-mantle active:cursor-grabbing"
+                      className="cf-sidebar-item d-flex align-items-center justify-content-between gap-2 rounded-3 px-2-5 py-2"
                     >
-                      <div className="flex min-w-0 items-center gap-2">
-                        <GripVertical className="h-3.5 w-3.5 shrink-0 text-ctp-overlay1 opacity-60 group-hover:opacity-100" />
+                      <div className="d-flex min-w-0 align-items-center gap-2">
+                        <GripVertical className="cf-grip-icon icon-3-5 flex-shrink-0 text-ctp-overlay1" />
                         <div className="min-w-0">
-                          <div className="truncate text-xs font-semibold text-ctp-text">{algo.name}</div>
-                          <div className="font-mono text-[10px] text-ctp-overlay2">{algo.category}</div>
+                          <div className="text-truncate fs-xs fw-semibold text-ctp-text">{algo.name}</div>
+                          <div className="font-monospace fs-2xs text-ctp-overlay2">{algo.category}</div>
                         </div>
                       </div>
                       <button
@@ -187,9 +187,9 @@ export function WorkbenchSidebar({
                         onClick={() => onAddOperation(algo)}
                         title={`Add ${algo.name}`}
                         aria-label={`Add ${algo.name} to recipe`}
-                        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-ctp-blue/15 text-ctp-blue transition-colors hover:bg-ctp-blue hover:text-ctp-base"
+                        className="d-inline-flex btn-square-6 flex-shrink-0 align-items-center justify-content-center rounded-2 cf-btn-add-op"
                       >
-                        <Plus className="h-3.5 w-3.5" />
+                        <Plus className="icon-3-5" />
                       </button>
                     </li>
                   ))}
@@ -205,35 +205,35 @@ export function WorkbenchSidebar({
             type="button"
             onClick={() => setRecipesOpen((prev) => !prev)}
             aria-expanded={recipesOpen}
-            className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-ctp-mantle/60"
+            className="d-flex w-100 align-items-center justify-content-between px-3 py-12px text-start cf-hover-mantle-60"
           >
-            <span className="flex items-center gap-2">
-              <BookMarked className="h-3.5 w-3.5 text-ctp-blue" />
-              <span className="font-display text-xs font-semibold text-ctp-text">Recipes</span>
-              <span className="rounded-full bg-ctp-surface0/70 px-1.5 py-0.5 font-mono text-[10px] text-ctp-subtext0 tabular-nums">
+            <span className="d-flex align-items-center gap-2">
+              <BookMarked className="icon-3-5 text-ctp-blue" />
+              <span className="font-display fs-xs fw-semibold text-ctp-text">Recipes</span>
+              <span className="rounded-pill bg-ctp-surface0-70 px-1-5 py-0-5 font-monospace fs-2xs text-ctp-subtext0 tabular-nums">
                 {allRecipes.length}
               </span>
             </span>
             <ChevronDown
-              className={`h-3.5 w-3.5 text-ctp-subtext0 transition-transform ${
-                recipesOpen ? 'rotate-0' : '-rotate-90'
+              className={`icon-3-5 text-ctp-subtext0 chevron-transition ${
+                recipesOpen ? 'rotate-0' : 'rotate-neg-90'
               }`}
             />
           </button>
 
           {recipesOpen && (
-            <div className="px-3 pb-4">
+            <div className="px-12px pb-3">
               {/* Replace / Add mode toggle */}
-              <div data-tour="recipe-mode" className="mb-2.5 flex items-center justify-between gap-2">
-                <span className="text-[11px] text-ctp-subtext0">On drop / click</span>
-                <div className="inline-flex rounded-md bg-ctp-surface0/70 p-0.5">
+              <div data-tour="recipe-mode" className="mb-2-5 d-flex align-items-center justify-content-between gap-2">
+                <span className="fs-11 text-ctp-subtext0">On drop / click</span>
+                <div className="d-inline-flex rounded-2 bg-ctp-surface0-70 p-0-5">
                   <button
                     type="button"
                     onClick={() => onChangeRecipeDropMode('replace')}
-                    className={`rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                    className={`rounded-1 px-2 py-0-5 fs-11 fw-medium ${
                       recipeDropMode === 'replace'
                         ? 'bg-ctp-base text-ctp-text shadow-sm'
-                        : 'text-ctp-subtext0 hover:text-ctp-text'
+                        : 'text-ctp-subtext0 cf-hover-text'
                     }`}
                   >
                     Replace
@@ -241,10 +241,10 @@ export function WorkbenchSidebar({
                   <button
                     type="button"
                     onClick={() => onChangeRecipeDropMode('add')}
-                    className={`rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                    className={`rounded-1 px-2 py-0-5 fs-11 fw-medium ${
                       recipeDropMode === 'add'
                         ? 'bg-ctp-blue text-ctp-base shadow-sm'
-                        : 'text-ctp-subtext0 hover:text-ctp-text'
+                        : 'text-ctp-subtext0 cf-hover-text'
                     }`}
                   >
                     Add
@@ -252,7 +252,7 @@ export function WorkbenchSidebar({
                 </div>
               </div>
 
-              <ul className="space-y-1.5">
+              <ul className="d-flex flex-column gap-1-5">
                 {allRecipes.map((recipe) => (
                   <li
                     key={recipe.id}
@@ -261,18 +261,18 @@ export function WorkbenchSidebar({
                       e.dataTransfer.setData(DRAG_RECIPE_MIME, recipe.id);
                       e.dataTransfer.effectAllowed = 'copy';
                     }}
-                    className="group flex cursor-grab items-center justify-between gap-2 rounded-lg border border-ctp-surface0/70 bg-ctp-mantle/60 px-2.5 py-2 transition-colors hover:border-ctp-blue/40 hover:bg-ctp-mantle active:cursor-grabbing"
+                    className="cf-sidebar-item d-flex align-items-center justify-content-between gap-2 rounded-3 px-2-5 py-2"
                   >
                     <button
                       type="button"
                       onClick={() => onLoadPreset(recipe)}
-                      className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                      className="d-flex min-w-0 flex-grow-1 align-items-center gap-2 text-start"
                       title={recipe.description}
                     >
-                      <GripVertical className="h-3.5 w-3.5 shrink-0 text-ctp-overlay1 opacity-60 group-hover:opacity-100" />
+                      <GripVertical className="cf-grip-icon icon-3-5 flex-shrink-0 text-ctp-overlay1" />
                       <div className="min-w-0">
-                        <div className="truncate text-xs font-semibold text-ctp-text">{recipe.name}</div>
-                        <div className="truncate font-mono text-[10px] text-ctp-overlay2">
+                        <div className="text-truncate fs-xs fw-semibold text-ctp-text">{recipe.name}</div>
+                        <div className="text-truncate font-monospace fs-2xs text-ctp-overlay2">
                           {recipe.steps.length} {recipe.steps.length === 1 ? 'step' : 'steps'}
                           {recipe.isCustom ? ' · Saved' : ' · Preset'}
                         </div>
@@ -285,9 +285,9 @@ export function WorkbenchSidebar({
                         onClick={() => onDeleteSavedRecipe(recipe.id)}
                         title={`Delete ${recipe.name}`}
                         aria-label={`Delete ${recipe.name}`}
-                        className="rounded p-1 text-ctp-subtext0 hover:bg-ctp-red/15 hover:text-ctp-red"
+                        className="rounded-1 p-1 text-ctp-subtext0 cf-hover-red-soft"
                       >
-                        <Trash2 className="h-3 w-3" />
+                        <Trash2 className="icon-3" />
                       </button>
                     )}
                   </li>

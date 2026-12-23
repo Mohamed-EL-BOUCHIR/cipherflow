@@ -5,10 +5,10 @@ import {ThemeToggle} from './ThemeToggle';
  */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-ctp-surface0 bg-ctp-base/95 px-6 backdrop-blur-md">
+    <header className="position-sticky top-0 cf-topbar d-flex align-items-center justify-content-between gap-3 border-bottom border-ctp-surface0 px-4">
       <a
         href="./"
-        className="font-display text-lg font-bold tracking-tight text-ctp-text whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-blue"
+        className="font-display fs-lg fw-bold tracking-tight text-ctp-text text-nowrap flex-shrink-0 cf-focus"
       >
         CipherFlow
       </a>

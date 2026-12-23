@@ -3,7 +3,7 @@ import {GuidePage} from './pages/Guide/GuidePage';
 
 export default function GuideApp() {
   return (
-    <div className="flex min-h-screen flex-col bg-ctp-mantle text-ctp-text">
+    <div className="d-flex min-vh-100 flex-column bg-ctp-mantle text-ctp-text">
       <SiteHeader />
       <GuidePage />
     </div>

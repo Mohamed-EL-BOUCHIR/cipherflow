@@ -12,9 +12,9 @@ export function ThemeToggle() {
       onClick={() => setThemeState(toggleTheme())}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Light mode (Latte)' : 'Dark mode (Mocha)'}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ctp-surface0 text-ctp-subtext0 transition-colors hover:bg-ctp-surface0/60 hover:text-ctp-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-blue"
+      className="d-inline-flex btn-square-9 flex-shrink-0 align-items-center justify-content-center rounded-3 border border-ctp-surface0 text-ctp-subtext0 cf-hover-surface0 cf-focus"
     >
-      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      {isDark ? <Sun className="icon-4" /> : <Moon className="icon-4" />}
     </button>
   );
 }
