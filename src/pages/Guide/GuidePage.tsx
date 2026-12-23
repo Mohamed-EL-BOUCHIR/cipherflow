@@ -5,6 +5,8 @@ import './guide.css';
 
 type SectionId = 'introduction' | 'getting-started' | 'pipeline' | 'algorithms' | 'animations' | 'recipes';
 
+
+
 const sections: {id: SectionId; number: string; label: string}[] = [
   {id: 'introduction', number: '01', label: 'Introduction'},
   {id: 'getting-started', number: '02', label: 'Getting started'},

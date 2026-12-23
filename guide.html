@@ -5,6 +5,8 @@
     <script>
       // Apply the saved theme (or the OS preference) before first paint to avoid a flash.
       (function () {
+
+        
         try {
           var t = localStorage.getItem('cipherflow-theme');
           if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

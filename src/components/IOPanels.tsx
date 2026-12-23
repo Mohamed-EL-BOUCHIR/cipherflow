@@ -7,6 +7,8 @@ interface InputPanelProps {
   onChangeInput: (val: string) => void;
 }
 
+
+
 const SAMPLE_INPUTS = ['HELLO LAB', 'Packet42', 'CipherFlow'];
 
 export function InputPanel({input, onChangeInput}: InputPanelProps) {

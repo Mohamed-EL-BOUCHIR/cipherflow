@@ -11,6 +11,8 @@ interface CaesarCharResult {
 }
 
 
+
+
 interface CaesarState {
   activeIndex: number;
   shift: number;

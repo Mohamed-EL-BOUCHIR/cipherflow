@@ -8,6 +8,9 @@ interface AnimationStageProps {
   totalSteps: number;
   frameIndex: number;
   isPlaying: boolean;
+
+
+  
   speed: 0.5 | 1 | 2;
   onSetFrameIndex: (idx: number) => void;
   onTogglePlay: () => void;
