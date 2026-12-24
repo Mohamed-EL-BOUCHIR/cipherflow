@@ -52,7 +52,7 @@ Users can provide input data, configure operations, inspect intermediate states,
 
 - **Frontend:** React 18, TypeScript
 - **Build tooling:** Vite
-- **Styling:** Tailwind CSS 4, Catppuccin theme (Latte light / Mocha dark)
+- **Styling:** Bootstrap 5, Catppuccin theme (Latte light / Mocha dark)
 - **Animation:** Motion
 - **Icons:** Lucide React
 
@@ -194,7 +194,7 @@ The CipherFlow logo in the playground and the guide returns to the landing page.
 
 ## Theme (Catppuccin)
 
-Light mode uses **Catppuccin Latte**, dark mode uses **Mocha**. The palette lives in `src/index.css` as CSS variables and is exposed as Tailwind utilities (`bg-ctp-base`, `text-ctp-text`, `border-ctp-surface0`, `text-ctp-blue`...). The active theme is stored on `<html data-theme="light|dark">` and saved in `localStorage` (`cipherflow-theme`); it defaults to the OS preference. Use the `ctp-*` classes instead of raw Tailwind colors (`slate-*`, `sky-*`) so both modes keep working.
+Light mode uses **Catppuccin Latte**, dark mode uses **Mocha**. The palette lives in `src/index.css` as CSS variables bridged to Bootstrap 5 (`--bs-*`) and exposed as utility classes (`bg-ctp-base`, `text-ctp-text`, `border-ctp-surface0`, `text-ctp-blue`...). The active theme is stored on `<html data-theme="light|dark">` and saved in `localStorage` (`cipherflow-theme`); it defaults to the OS preference. Use the `ctp-*` classes alongside Bootstrap layout utilities so both modes keep working.
 
 ## Project Structure
 

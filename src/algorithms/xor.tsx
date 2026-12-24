@@ -151,53 +151,53 @@ function XorVisualizer({frame}: VisualizerProps<XorState>) {
 
   if (streamLabels.length === 0) {
     return (
-      <div className="flex h-56 items-center justify-center text-sm text-ctp-subtext0">
+      <div className="d-flex h-56 align-items-center justify-content-center fs-sm text-ctp-subtext0">
         Enter text in the Input box to inspect bitwise XOR gates.
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-6 py-4">
+    <div className="d-flex flex-column gap-4 py-3">
       {current ? (
-        <div className="rounded-lg border border-ctp-surface0 bg-ctp-base p-5">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-ctp-subtext0">
+        <div className="rounded-3 border border-ctp-surface0 bg-ctp-base p-20px">
+          <div className="mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2 fs-xs text-ctp-subtext0">
             <span>
-              Byte #{current.index} · Input <code className="font-semibold text-ctp-text">{current.inputLabel}</code> (0x{toHex2(current.inputCode)})
+              Byte #{current.index} · Input <code className="fw-semibold text-ctp-text">{current.inputLabel}</code> (0x{toHex2(current.inputCode)})
             </span>
             <span>
-              Key <code className="font-semibold text-ctp-blue">'{current.keyChar}'</code> (0x{toHex2(current.keyCode)}) → Output <code className="font-semibold text-ctp-green">{current.outDisplay === ' ' ? '␣' : current.outDisplay}</code> (0x{toHex2(current.outCode)})
+              Key <code className="fw-semibold text-ctp-blue">'{current.keyChar}'</code> (0x{toHex2(current.keyCode)}) → Output <code className="fw-semibold text-ctp-green">{current.outDisplay === ' ' ? '␣' : current.outDisplay}</code> (0x{toHex2(current.outCode)})
             </span>
           </div>
 
-          <div className="grid grid-cols-[88px_repeat(8,minmax(0,1fr))] items-center gap-2 font-mono text-sm">
-            <span className="text-xs font-medium text-ctp-subtext0">Input bits</span>
+          <div className="cf-xor-grid font-monospace fs-sm">
+            <span className="fs-xs fw-medium text-ctp-subtext0">Input bits</span>
             {current.bits.map((b, i) => (
               <motion.div
                 key={`in-${current.index}-${i}`}
                 initial={{opacity: 0, y: -6}}
                 animate={{opacity: 1, y: 0}}
                 transition={{delay: i * 0.03}}
-                className="flex h-10 items-center justify-center rounded border border-ctp-surface0 bg-ctp-mantle font-semibold text-ctp-text"
+                className="d-flex h-10 align-items-center justify-content-center rounded-1 border border-ctp-surface0 bg-ctp-mantle fw-semibold text-ctp-text"
               >
                 {b.inputBit}
               </motion.div>
             ))}
 
-            <span className="text-xs font-medium text-ctp-blue">XOR Key</span>
+            <span className="fs-xs fw-medium text-ctp-blue">XOR Key</span>
             {current.bits.map((b, i) => (
               <motion.div
                 key={`key-${current.index}-${i}`}
                 initial={{opacity: 0, y: -6}}
                 animate={{opacity: 1, y: 0}}
                 transition={{delay: 0.05 + i * 0.03}}
-                className="flex h-10 items-center justify-center rounded border border-ctp-blue/30 bg-ctp-blue/10 font-semibold text-ctp-blue"
+                className="d-flex h-10 align-items-center justify-content-center rounded-1 border border-ctp-blue-30 bg-ctp-blue-10 fw-semibold text-ctp-blue"
               >
                 {b.keyBit}
               </motion.div>
             ))}
 
-            <span className="text-xs font-medium text-ctp-green">Result</span>
+            <span className="fs-xs fw-medium text-ctp-green">Result</span>
             {current.bits.map((b, i) => {
               const differs = b.inputBit !== b.keyBit;
               return (
@@ -206,9 +206,9 @@ function XorVisualizer({frame}: VisualizerProps<XorState>) {
                   initial={{scale: 0.85, opacity: 0}}
                   animate={{scale: 1, opacity: 1}}
                   transition={{delay: 0.14 + i * 0.04, type: 'spring', stiffness: 300, damping: 24}}
-                  className={`flex h-10 items-center justify-center rounded border font-semibold ${
+                  className={`d-flex h-10 align-items-center justify-content-center rounded-1 border fw-semibold ${
                     differs
-                      ? 'border-ctp-green/50 bg-ctp-green/10 text-ctp-green'
+                      ? 'border-ctp-green-50 bg-ctp-green-10 text-ctp-green'
                       : 'border-ctp-surface0 bg-ctp-base text-ctp-subtext0'
                   }`}
                 >
@@ -219,33 +219,33 @@ function XorVisualizer({frame}: VisualizerProps<XorState>) {
           </div>
         </div>
       ) : (
-        <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-ctp-surface0 bg-ctp-mantle/50 text-sm text-ctp-subtext0">
+        <div className="d-flex h-40 align-items-center justify-content-center rounded-3 border border-dashed border-ctp-surface0 bg-ctp-mantle-50 fs-sm text-ctp-subtext0">
           Ready to XOR bytes ({decode ? 'Decode' : 'Encode'}) against repeating key "{key}"
         </div>
       )}
 
       {/* Byte stream strip */}
-      <div className="flex flex-col gap-2">
-        <span className="text-xs text-ctp-subtext0">
+      <div className="d-flex flex-column gap-2">
+        <span className="fs-xs text-ctp-subtext0">
           {decode ? 'Decoded character stream' : 'Encoded byte stream'}
         </span>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="d-flex flex-wrap gap-1-5">
           {streamLabels.map((label, idx) => {
             const outTok = completedTokens[idx];
             const isCurrent = idx === activeByteIndex;
             return (
               <div
                 key={idx}
-                className={`flex min-w-12 flex-col items-center rounded border px-2 py-1.5 font-mono text-xs ${
+                className={`d-flex min-w-12 flex-column align-items-center rounded-1 border px-2 py-1-5 font-monospace fs-xs ${
                   isCurrent
-                    ? 'border-ctp-blue bg-ctp-blue/10 text-ctp-blue'
+                    ? 'border-ctp-blue bg-ctp-blue-10 text-ctp-blue'
                     : outTok
-                      ? 'border-ctp-green/30 bg-ctp-green/10 text-ctp-text'
+                      ? 'border-ctp-green-30 bg-ctp-green-10 text-ctp-text'
                       : 'border-ctp-surface0 bg-ctp-base text-ctp-overlay2'
                 }`}
               >
-                <span className="text-[11px] text-ctp-subtext0">{label}</span>
-                <span className="font-semibold">{outTok === ' ' ? '␣' : (outTok ?? '--')}</span>
+                <span className="fs-11 text-ctp-subtext0">{label}</span>
+                <span className="fw-semibold">{outTok === ' ' ? '␣' : (outTok ?? '--')}</span>
               </div>
             );
           })}

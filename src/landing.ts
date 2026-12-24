@@ -31,10 +31,7 @@ function setActiveToc(activeId: string): void {
     link.classList.toggle('text-ctp-blue', isActive);
     link.classList.toggle('text-ctp-overlay1', !isActive);
     if (bar) {
-      bar.classList.toggle('w-5', isActive);
-      bar.classList.toggle('bg-ctp-blue', isActive);
-      bar.classList.toggle('w-3', !isActive);
-      bar.classList.toggle('bg-ctp-surface2', !isActive);
+      bar.classList.toggle('is-active', isActive);
     }
   }
 }

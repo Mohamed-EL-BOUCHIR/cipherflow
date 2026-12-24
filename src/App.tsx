@@ -291,7 +291,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-ctp-mantle text-ctp-text">
+    <div className="d-flex min-vh-100 flex-column bg-ctp-mantle text-ctp-text">
       <TopBar
         isPlaying={isPlaying}
         canPlay={Boolean(activeExecution)}
@@ -299,7 +299,7 @@ export default function App() {
         onOpenGuide={() => setTourMenuOpen(true)}
       />
 
-      <div className="flex flex-1 flex-col lg:flex-row">
+      <div className="d-flex flex-grow-1 flex-column flex-lg-row">
         <WorkbenchSidebar
           savedRecipes={savedRecipes}
           recipeDropMode={recipeDropMode}
@@ -308,7 +308,7 @@ export default function App() {
           onLoadPreset={(preset) => handleLoadPreset(preset)}
           onDeleteSavedRecipe={handleDeleteSavedRecipe}
         />
-        <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 p-4 sm:p-6">
+        <main className="mx-auto d-flex cf-container flex-grow-1 flex-column gap-3 cf-main-pad">
           {/* 1. Input Box on Top */}
           <InputPanel
             input={input}

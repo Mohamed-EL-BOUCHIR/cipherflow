@@ -117,15 +117,15 @@ function ReverseVisualizer({frame}: VisualizerProps<ReverseState>) {
 
   if (tokens.length === 0) {
     return (
-      <div className="flex h-56 items-center justify-center text-sm text-ctp-subtext0">
+      <div className="d-flex h-56 align-items-center justify-content-center fs-sm text-ctp-subtext0">
         Type some text in the Input box to animate array reversal.
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center justify-center gap-8 py-6">
-      <div className="flex flex-wrap items-center justify-center gap-2.5">
+    <div className="d-flex flex-column align-items-center justify-content-center gap-32px py-4">
+      <div className="d-flex flex-wrap align-items-center justify-content-center gap-2-5">
         {tokens.map((token, currentIndex) => {
           const isLeft = currentIndex === leftIndex;
           const isRight = currentIndex === rightIndex;
@@ -136,23 +136,23 @@ function ReverseVisualizer({frame}: VisualizerProps<ReverseState>) {
               key={token.id}
               layout
               transition={{type: 'spring', stiffness: 320, damping: 28}}
-              className={`flex flex-col items-center gap-1.5`}
+              className="d-flex flex-column align-items-center gap-1-5"
             >
               <div
-                className={`flex h-14 w-12 items-center justify-center rounded-lg border font-mono text-lg font-semibold transition-colors ${
+                className={`d-flex cf-reverse-cell align-items-center justify-content-center rounded-3 border font-monospace fs-lg fw-semibold ${
                   isHighlighted
-                    ? 'border-ctp-blue bg-ctp-blue/10 text-ctp-blue shadow-sm'
+                    ? 'border-ctp-blue bg-ctp-blue-10 text-ctp-blue shadow-sm'
                     : phase === 'complete'
-                      ? 'border-ctp-green/40 bg-ctp-green/10 text-ctp-green'
+                      ? 'border-ctp-green-40 bg-ctp-green-10 text-ctp-green'
                       : 'border-ctp-surface0 bg-ctp-base text-ctp-text'
                 }`}
               >
                 {token.char === ' ' ? '␣' : token.char}
               </div>
-              <span className="font-mono text-[11px] text-ctp-subtext0 tabular-nums">
+              <span className="font-monospace fs-11 text-ctp-subtext0 tabular-nums">
                 [{currentIndex}]
               </span>
-              <span className="h-4 text-[11px] font-medium text-ctp-blue">
+              <span className="fs-11 fw-medium text-ctp-blue" style={{height: '1rem'}}>
                 {isLeft ? 'Left' : isRight ? 'Right' : ''}
               </span>
             </motion.div>
@@ -160,7 +160,7 @@ function ReverseVisualizer({frame}: VisualizerProps<ReverseState>) {
         })}
       </div>
 
-      <div className="flex items-center gap-6 text-xs text-ctp-subtext0">
+      <div className="d-flex align-items-center gap-4 fs-xs text-ctp-subtext0">
         <span>Two-pointer swap · O(n / 2) steps</span>
         <span aria-hidden="true">·</span>
         <span>Uses motion layout prop for automatic position interpolation</span>
